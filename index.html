@@ -142,6 +142,34 @@
     .collapse-toggle { display: block; margin: 16px auto 0; padding: 9px 22px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #cbd5e1;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: background .2s; }
     .collapse-toggle:hover { background: rgba(255,255,255,0.10); }
+    /* Studio-Raster: 1 / 2 / 4 Spalten */
+    .studio-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .studio-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1200px) { .studio-grid { grid-template-columns: repeat(4, 1fr); } }
+    /* 3D-Showcase */
+    .show-stage { position: relative; border: 1px solid #1e2a44; border-radius: 20px; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 38%, rgba(99, 102, 241, 0.20), transparent 62%), linear-gradient(#0e1424, #090d17); }
+    .show-canvas { height: 440px; }
+    @media (max-width: 640px) { .show-canvas { height: 330px; } }
+    .show-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 600; color: #94a3b8; padding: 5px 12px;
+      border-radius: 999px; background: rgba(8, 12, 22, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); pointer-events: none; white-space: nowrap; }
+    .show-fail { position: absolute; inset: 0 0 56px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #94a3b8; font-size: 13px; text-align: center; padding: 20px; }
+    .show-fail i { font-size: 2rem; color: #6366f1; }
+    .show-fail[hidden], .show-hint[hidden] { display: none; }
+    .show-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(8, 12, 22, 0.6); }
+    .show-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .show-chip { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); color: #cbd5e1; font-size: 12px; font-weight: 700; background: transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+    .show-chip:hover { background: rgba(255, 255, 255, 0.06); }
+    .show-chip.on { background: rgba(99, 102, 241, 0.22); border-color: rgba(129, 140, 248, 0.65); color: #fff; }
+    .show-tools { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .show-tool { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); color: #cbd5e1; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.03); cursor: pointer; transition: background .2s, border-color .2s; }
+    .show-tool:hover { background: rgba(255, 255, 255, 0.09); }
+    .show-tool.accent { border-color: rgba(129, 140, 248, 0.6); background: rgba(99, 102, 241, 0.18); color: #fff; }
+    .show-sep { width: 1px; align-self: stretch; background: rgba(255, 255, 255, 0.1); margin: 0 4px; }
+    .show-note { flex-basis: 100%; font-size: 12px; color: #8b9ab3; line-height: 1.5; }
+    .show-cap { font-size: 13px; color: #94a3b8; }
+    .show-cap a { color: #818cf8; font-weight: 700; text-decoration: none; margin-left: 10px; white-space: nowrap; }
+    .show-cap a:hover { text-decoration: underline; }
     /* Geplante Formate – kompakt */
     .planned-box { grid-column: 1 / -1; border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 16px; padding: 14px 18px; background: rgba(15, 21, 35, 0.6); }
     .planned-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #94a3b8; font-size: 12px; margin-bottom: 10px; }
@@ -170,9 +198,15 @@
     .gog-hero.design .gh-chip.s { color: #9fd8f7; border-color: rgba(102, 192, 244, 0.5); background: rgba(102, 192, 244, 0.14); }
     .gog-hero.design .gh-cta { background: linear-gradient(90deg, #a855f7 0%, #6366f1 50%, #1a9fff 100%); box-shadow: 0 10px 25px -8px rgba(139, 92, 246, 0.6); }
     .gog-hero.design .gh-cta, .hero-duo .gog-hero.design .gh-cta { margin-top: 0; white-space: nowrap; }
-    .gog-hero.design .gh-side { display: flex; align-items: center; justify-content: flex-start; }
+    .gog-hero.design .gh-sub { margin: 16px 0 18px; font-size: 13px; color: #94a3b8; }
+    .gog-hero.design .gh-viz { min-width: 0; }
+    .gog-hero.design .show-stage { margin: 0; }
+    .gog-hero.design .show-canvas { height: 360px; }
+    .show-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+    .show-lbl { font-size: 11.5px; color: #64748b; }
+    .show-tool[hidden] { display: none; }
     .gog-hero.design li i { color: #c084fc; }
-    @media (min-width: 900px) { .hero-duo .gog-hero.design { grid-template-columns: 1fr auto; gap: 32px; align-items: center; } .gog-hero.design .gh-side { justify-content: flex-end; } }
+    @media (min-width: 900px) { .hero-duo .gog-hero.design { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; } }
 
 
     /* Kopfbereich: Menü klappt schon unter 1120 px ein, damit nichts seitlich überläuft (Tablet/Handy).
@@ -266,9 +300,17 @@
                 <div class="w-8 h-8 rounded-md bg-blue-500/10 text-blue-400 flex items-center justify-center"><i class="fa-solid fa-compact-disc"></i></div>
                 <div><div class="text-sm font-semibold text-white">Cover Studio</div><div class="text-[11px] text-slate-400">PS1, Dreamcast, GameCube</div></div>
               </a>
-              <a href="#craft-studio" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-dark-hover transition-colors">
-                <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background:rgba(201,162,39,.14);color:#d4aa2c"><i class="fa-solid fa-scissors"></i></div>
-                <div><div class="text-sm font-semibold text-white">Craft Studio</div><div class="text-[11px] text-slate-400" data-i18n="nav_craft_sub">Booklets, Labels &amp; Boxes</div></div>
+              <a href="#booklet-studio" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-dark-hover transition-colors">
+                <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background:rgba(251,113,133,.12);color:#fb7185"><i class="fa-solid fa-book-open"></i></div>
+                <div><div class="text-sm font-semibold text-white">Booklet Studio</div><div class="text-[11px] text-slate-400">Manuals &amp; Guide Makers</div></div>
+              </a>
+              <a href="#label-studio" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-dark-hover transition-colors">
+                <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background:rgba(16,185,129,.12);color:#34d399"><i class="fa-solid fa-tags"></i></div>
+                <div><div class="text-sm font-semibold text-white">Label Studio</div><div class="text-[11px] text-slate-400">Cartridge Labels</div></div>
+              </a>
+              <a href="#box-studio" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-dark-hover transition-colors">
+                <div class="w-8 h-8 rounded-md flex items-center justify-center" style="background:rgba(168,162,158,.14);color:#b8b2ab"><i class="fa-solid fa-box"></i></div>
+                <div><div class="text-sm font-semibold text-white">Box Studio</div><div class="text-[11px] text-slate-400">Big Boxes &amp; Cartridge Boxes</div></div>
               </a>
             </div>
           </div>
@@ -335,7 +377,9 @@
       <div class="font-bold text-xs text-slate-500 uppercase px-2 mb-1" data-i18n="nav_studios">Studios</div>
       <a href="#design-studio" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Design Studio</a>
       <a href="#cover-studio" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Cover Studio</a>
-      <a href="#craft-studio" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Craft Studio</a>
+      <a href="#booklet-studio" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Booklet Studio</a>
+      <a href="#label-studio" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Label Studio</a>
+      <a href="#box-studio" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Box Studio</a>
       <a href="studios/GOG_Disc_Creator/Physical-Release-Studio-GOG-Disc-Creator.html" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">GOG Disc Creator</a>
       <a href="studios/Steam_Disc_Creator/Physical-Release-Studio-Steam-Disc-Creator.html" class="block px-3 py-2 rounded-lg hover:bg-dark-hover text-sm">Steam Disc Creator</a>
       <div class="border-t border-dark-border my-2"></div>
@@ -452,12 +496,52 @@
           <li><i class="fa-solid fa-file-export"></i><span data-i18n="design_f2">PNG, SVG &amp; PDF in true size</span></li>
           <li><i class="fa-solid fa-lock"></i><span data-i18n="design_f3">Runs locally in your browser, no uploads</span></li>
         </ul>
-      </div>
-      <div class="gh-side">
+        <p class="gh-sub" data-i18n="show_desc">Upload your own artwork and see how your release could look as a finished case. Drag to rotate, click to open.</p>
         <a href="studios/design/design-studio.html" class="gh-cta">
           <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_launch_design">Open Design Studio (Beta)</span>
         </a>
       </div>
+      <div class="gh-viz" id="showcase">
+      <div class="show-stage" id="showStage">
+        <div id="showCanvas" class="show-canvas" role="group" aria-label="3D"></div>
+        <div class="show-hint" id="showHint"><i class="fa-solid fa-hand-pointer"></i> <span data-i18n="show_hint">Drag · click to open</span></div>
+        <div class="show-fail" id="showFail" hidden><i class="fa-solid fa-cube"></i><span data-i18n="show_fail">The 3D preview needs WebGL, which is not available here.</span></div>
+        <div class="show-tools" id="showTools">
+          <div class="show-row">
+            <button type="button" class="show-tool" id="tZoomOut" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+            <button type="button" class="show-tool" id="tZoomIn" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+            <button type="button" class="show-tool" data-view="front" data-i18n="show_v_front">Front</button>
+            <button type="button" class="show-tool" data-view="back" data-i18n="show_v_back">Back</button>
+            <button type="button" class="show-tool" data-view="left" data-i18n="show_v_spine">Spine</button>
+            <button type="button" class="show-tool" data-view="top" data-i18n="show_v_top">Top</button>
+            <button type="button" class="show-tool" data-view="bottom" data-i18n="show_v_bottom">Bottom</button>
+            <button type="button" class="show-tool" id="tReset" style="margin-left:auto"><i class="fa-solid fa-rotate-left"></i> <span data-i18n="show_reset">Reset</span></button>
+          </div>
+          <div class="show-row">
+            <button type="button" class="show-tool accent" data-up="wrap" data-not="jewel"><i class="fa-solid fa-arrow-up-from-bracket"></i> <span data-i18n="show_up_wrap">Upload full cover</span></button>
+            <span class="show-lbl" data-i18n="show_up_single">or single:</span>
+            <button type="button" class="show-tool" data-up="front"><span data-i18n="show_up_front">Front</span></button>
+            <button type="button" class="show-tool" data-up="back"><span data-i18n="show_up_back">Back</span></button>
+            <button type="button" class="show-tool" data-up="spine"><span data-i18n="show_up_spine">Spine</span></button>
+            <button type="button" class="show-tool" data-up="side" data-only="bigbox"><span data-i18n="show_up_side">Side</span></button>
+            <button type="button" class="show-tool" data-up="top" data-only="bigbox"><span data-i18n="show_up_top">Top</span></button>
+            <button type="button" class="show-tool" data-up="bottom" data-only="bigbox"><span data-i18n="show_up_bottom">Bottom</span></button>
+            <input type="file" id="fArt" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+          <div class="show-note" data-i18n="show_art_note">Your image stays in your browser – nothing is uploaded or saved. Please only use artwork you have the rights to.</div>
+        </div>
+        <div class="show-bar">
+          <div class="show-chips" id="showChips">
+            <button type="button" class="show-chip on" data-i="0">PC Big Box</button>
+            <button type="button" class="show-chip" data-i="1">DVD</button>
+            <button type="button" class="show-chip" data-i="2">Blu-ray</button>
+            <button type="button" class="show-chip" data-i="3">CD Jewel Case</button>
+          </div>
+          <div class="show-cap" id="showCap"></div>
+        </div>
+      </div>
+      </div>
+
     </div>
    </div>
   </section>
@@ -465,143 +549,60 @@
   <!-- ==================== MAIN GRID & STUDIOS VIEW ==================== -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 flex-1">
     
-    <!-- SECTION 1: COVER STUDIOS -->
-    <section id="cover-studio" class="space-y-6">
+
+    <!-- ==================== PRINT STUDIOS ==================== -->
+    <section id="print-studios" class="space-y-6">
       <div class="cat-head" style="--c:59,130,246">
-        <div class="ch-ico"><i class="fa-solid fa-compact-disc"></i></div>
+        <div class="ch-ico"><i class="fa-solid fa-print"></i></div>
         <div>
-          <h2 class="text-2xl font-bold text-white">
-            <span data-i18n="section_covers_title">Cover Studio</span>
-          </h2>
-          <p class="text-slate-400 text-sm mt-1" data-i18n="section_covers_desc">Print-ready front and back inlays for retro console and PC game cases – Dreamcast, PS1, CD jewel case, DVD and more.</p>
+          <h2 class="text-2xl font-bold text-white"><span data-i18n="section_modules_title">Print Studios</span></h2>
+          <p class="text-slate-400 text-sm mt-1" data-i18n="section_modules_desc">Cover inlays, booklets, labels and boxes – print, cut and fold.</p>
         </div>
       </div>
-
-      <div id="cover-grid" data-collapse="6" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Dreamcast Covers (Ready) -->
-        <a href="studios/covers/dreamcast.html" class="group bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 card-glow hover:-translate-y-1 flex flex-col justify-between">
+      <div class="studio-grid">
+        <!-- Cover Studio -->
+        <div id="cover-studio" class="bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 hover:border-brand-accent/50 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center">
                 <i class="fa-solid fa-compact-disc text-xl"></i>
               </div>
               <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 badge-ready-text">Ready</span>
             </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">Dreamcast Covers</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="card_dc_desc">
-              Design custom cover inserts for blue Sega Dreamcast PAL double jewel cases.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-dark-border/60 flex items-center justify-between text-xs font-semibold text-brand-500">
-            <span data-i18n="open_studio">Open Studio</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-
-        <!-- PS1 PAL Covers (Ready) -->
-        <a href="studios/covers/ps1pal.html" class="group bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 card-glow hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-compact-disc text-xl"></i>
-              </div>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 badge-ready-text">Ready</span>
+            <h3 class="text-lg font-bold text-white">Cover Studio</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed mb-3" data-i18n="card_cover_desc">Front and back inlays for retro console and PC game cases:</p>
+            <div class="text-[11px] font-mono bg-dark-bg p-2 rounded-lg border border-dark-border" style="color:#f87171">
+              <div class="mb-1" data-i18n="cover_planned">In development:</div>
+              <ul class="space-y-1 list-disc list-inside">
+                <li data-status="planned">Master System</li>
+                <li data-status="planned">Mega Drive</li>
+                <li data-status="planned">Nintendo DS</li>
+                <li data-status="planned">PSP</li>
+                <li data-status="planned">PS Vita</li>
+                <li data-status="planned">Nintendo Switch</li>
+                <li data-status="planned">Universal Case</li>
+              </ul>
             </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">PS1 PAL Covers</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="card_ps1_desc">
-              Create PAL regional covers and back spine inserts for thick PlayStation 1 cases.
-            </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-dark-border/60 flex items-center justify-between text-xs font-semibold text-brand-500">
-            <span data-i18n="open_studio">Open Studio</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          <div class="mt-6 space-y-2">
+            <a href="studios/covers/dreamcast.html" data-status="ready" class="block text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors shadow-lg shadow-brand-600/20">
+              Dreamcast Covers
+            </a>
+            <a href="studios/covers/ps1pal.html" data-status="ready" class="block text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors shadow-lg shadow-brand-600/20">
+              PS1 PAL Covers
+            </a>
+            <a href="studios/covers/cdcrystal.html" data-status="ready" class="block text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors shadow-lg shadow-brand-600/20">
+              CD jewel case games
+            </a>
+            <a href="studios/covers/dvdgame.html" data-status="ready" class="block text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors shadow-lg shadow-brand-600/20">
+              DVD case games
+            </a>
+            <a href="studios/covers/playstation-studio.html" data-status="ready" class="block text-center py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors shadow-lg shadow-brand-600/20">
+              Playstation 3,4,5 Covers
+            </a>
           </div>
-        </a>
-		
-		<!-- CD Crystal Case Games -->
-        <a href="studios/covers/cdcrystal.html" class="group bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 card-glow hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-slate-100/10 border border-slate-100/20 text-slate-200 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-compact-disc text-xl"></i>
-              </div>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 badge-ready-text">Ready</span>
-            </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">CD jewel case games</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="card_cd_desc">
-              Design custom cover inserts for CD jewel case games like NTSC PS1, Dreamcast, or PC – also for multi-disc cases.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-dark-border/60 flex items-center justify-between text-xs font-semibold text-brand-500">
-            <span data-i18n="open_studio">Open Studio</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-	
-		<!-- DVD Case Games -->
-        <a href="studios/covers/dvdgame.html" class="group bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 card-glow hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-compact-disc text-xl"></i>
-              </div>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 badge-ready-text">Ready</span>
-            </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">DVD case games</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="card_dvd_desc">
-              Design custom cover inserts for DVD game cases like GameCube, PS2, or Xbox 360.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-dark-border/60 flex items-center justify-between text-xs font-semibold text-brand-500">
-            <span data-i18n="open_studio">Open Studio</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-		
-		<!-- Playstation 3,4,5 Studio -->
-        <a href="studios/covers/playstation-studio.html" class="group bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 card-glow hover:-translate-y-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-compact-disc text-xl"></i>
-              </div>
-              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 badge-ready-text">Ready</span>
-            </div>
-            <h3 class="text-lg font-bold text-white group-hover:text-brand-500 transition-colors">Playstation 3,4,5 Covers</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="card_ps3_desc">
-              Design custom cover inserts for PS3, PS4 and Playstation 5.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-dark-border/60 flex items-center justify-between text-xs font-semibold text-brand-500">
-            <span data-i18n="open_studio">Open Studio</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-		
-        <!-- Geplante Cover Studios (kompakt) -->
-        <div class="planned-box md:col-span-2 lg:col-span-3">
-          <div class="planned-head"><i class="fa-solid fa-hourglass-half"></i> <span class="planned-title badge-planned-text">In Development</span><span class="planned-hint" data-i18n="planned_hint">Planned formats – not available yet.</span></div>
-          <div class="planned-list"><span class="planned-chip">Master System</span><span class="planned-chip">Mega Drive</span><span class="planned-chip">Nintendo DS</span><span class="planned-chip">PSP</span><span class="planned-chip">PS Vita</span><span class="planned-chip">Nintendo Switch</span><span class="planned-chip">Universal Case</span></div>
         </div>
 
-      </div>
-    </section>
-
-    <!-- SECTION 2: CRAFT MODULES & STUDIOS -->
-    <section id="craft-studio" class="space-y-6">
-      <div class="cat-head" style="--c:201,162,39">
-        <div class="ch-ico"><i class="fa-solid fa-scissors"></i></div>
-        <div>
-          <h2 class="text-2xl font-bold text-white">
-            <span data-i18n="section_modules_title">Craft Studio</span>
-          </h2>
-          <p class="text-slate-400 text-sm mt-1" data-i18n="section_modules_desc">Booklets, cartridge labels, Big Boxes and cartridge boxes – print, cut and fold.</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
         <!-- 1. Booklet Studio -->
         <div id="booklet-studio" class="bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 hover:border-brand-accent/50 flex flex-col justify-between">
           <div>
@@ -831,9 +832,9 @@
 		card_cd_desc: "Design custom cover inserts for CD jewel case games like NTSC PS1, Dreamcast, or PC – also for multi-disc cases.",
 		card_dvd_desc: "Design custom cover inserts for DVD game cases like GameCube, PS2, or Xbox 360.",
 		card_ps3_desc: "Design custom cover inserts for PS3, PS4 and Playstation 5.",
-        open_studio: "Open Studio",
-        section_modules_title: "Craft Studio",
-        section_modules_desc: "Booklets, cartridge labels, Big Boxes and cartridge boxes – print, cut and fold.",
+        open_studio: "Open Studio", open_design: "Design Studio", open_box: "Box Studio",
+        section_modules_title: "Print Studios",
+        section_modules_desc: "Cover inlays, booklets, labels and boxes – print, cut and fold.",
         card_booklet_desc: "Create printable multi-page game manuals and booklets with automatic page imposition.",
         card_label_desc: "Print-ready cartridge labels in original size for retro consoles (red = planned):", card_label_custom: "Custom size", lbl_planned: "(planned)", card_label_floppy: "3.5\" floppy disk",
         card_craft_desc: "Foldable dielines for cardboard packaging and boxes:",
@@ -881,6 +882,12 @@
         btn_coming_soon: "In Development",
         planned_cover_desc: "Planned cover format (In Development).",
         planned_hint: "Planned formats – not available yet.",
+        card_cover_desc: "Front and back inlays for retro console and PC game cases:",
+        cover_planned: "In development:",
+        show_title: "Your releases in 3D", show_desc: "Upload your own artwork and see how your release could look as a finished case. Drag to rotate, click to open.",
+        show_hint: "Drag · click to open", show_v_front: "Front", show_v_top: "Top", show_v_bottom: "Bottom", show_v_back: "Back", show_v_spine: "Spine", show_up_wrap: "Upload full cover", show_up_single: "or single:", show_up_front: "Front", show_up_back: "Back", show_up_spine: "Spine", show_up_side: "Side", show_up_top: "Top", show_up_bottom: "Bottom", show_reset: "Reset", show_art_note: "Your image stays in your browser – nothing is uploaded or saved. Please only use artwork you have the rights to.", show_art_err: "This image could not be loaded. Please use PNG, JPG or WebP up to 25 MB.", show_fail: "The 3D preview needs WebGL, which is not available here.",
+        show_bigbox_d: "Classic PC Big Box (18 × 23 × 4 cm) with manual and disc. Dieline and cover:", show_dvd_d: "DVD case with a Design Studio inlay (27.6 × 18.3 cm). Design yours here:", show_bd_d: "Blu-ray case with a Design Studio inlay (26.9 × 14.8 cm). Design yours here:", show_cd_d: "CD jewel case: front 12 × 12 cm, back tray. Design yours here:", show_gb_d: "Game Boy box (12.5 × 12.5 × 2.3 cm, as in the Box Studio) – click to turn it.", show_n64_d: "N64-style box (approx. 19.5 × 14.5 × 4.8 cm) – click to turn it. Studio in planning.",
+
         show_all: "Show all {n} studios", show_less: "Show fewer",
         typewriter: `Why Physical Release Studio?
 In an era of digital-only licenses and closing online storefronts, we want to give our favorite games the tangible appreciation they deserve.
@@ -909,9 +916,9 @@ With this studio, you can convert DRM-free games, indie titles, and your own bac
 		card_cd_desc: "Gestalte individuelle Cover-Inlays für CD-Jewel-Case-Spiele wie NTSC PS1, Dreamcast oder PC – auch für Multi-Disc-Hüllen.",
 		card_dvd_desc: "Gestalte individuelle Cover-Inlays für DVD-Spielehüllen wie GameCube, PS2 oder Xbox 360.",
 		card_ps3_desc: "Gestalte individuelle Cover-Inlays für PS3, PS4 oder Playstation 5.",
-        open_studio: "Studio öffnen",
-        section_modules_title: "Craft Studio",
-        section_modules_desc: "Booklets, Modul-Label, Big Boxen und Modulboxen – drucken, schneiden, falten.",
+        open_studio: "Studio öffnen", open_design: "Design Studio", open_box: "Box Studio",
+        section_modules_title: "Druck-Studios",
+        section_modules_desc: "Cover-Inlays, Booklets, Label und Boxen – drucken, schneiden, falten.",
         card_booklet_desc: "Erstelle druckfertige mehrseitige Handbücher & Anleitungen mit automatischer Seitensortierung.",
         card_label_desc: "Druckfertige Modul-Labels in Originalgröße für Retro-Konsolen (rot = geplant):", card_label_custom: "Eigene Größe", lbl_planned: "(geplant)", card_label_floppy: "3,5-Zoll-Diskette",
         card_craft_desc: "Faltvorlagen & 3D-Dielines für Pappschachteln und Boxen:",
@@ -959,6 +966,12 @@ With this studio, you can convert DRM-free games, indie titles, and your own bac
         btn_coming_soon: "In Entwicklung",
         planned_cover_desc: "Geplantes Cover-Format (In Entwicklung).",
         planned_hint: "Geplante Formate – noch nicht verfügbar.",
+        card_cover_desc: "Front- und Rückseiten-Inlays für Retro-Konsolen- und PC-Spielehüllen:",
+        cover_planned: "In Entwicklung:",
+        show_title: "Deine Releases in 3D", show_desc: "Lade dein eigenes Artwork hoch und sieh, wie dein Release als fertige Hülle aussehen könnte. Ziehen zum Drehen, klicken zum Öffnen.",
+        show_hint: "Ziehen · Klick öffnet", show_v_front: "Vorne", show_v_top: "Oben", show_v_bottom: "Unten", show_v_back: "Hinten", show_v_spine: "Rücken", show_up_wrap: "Ganzes Cover hochladen", show_up_single: "oder einzeln:", show_up_front: "Front", show_up_back: "Rückseite", show_up_spine: "Rücken", show_up_side: "Seite", show_up_top: "Oben", show_up_bottom: "Unten", show_reset: "Zurücksetzen", show_art_note: "Dein Bild bleibt in deinem Browser – nichts wird hochgeladen oder gespeichert. Bitte nur Artwork nutzen, an dem du die Rechte hast.", show_art_err: "Dieses Bild konnte nicht geladen werden. Bitte PNG, JPG oder WebP bis 25 MB nutzen.", show_fail: "Die 3D-Vorschau benötigt WebGL, das hier nicht verfügbar ist.",
+        show_bigbox_d: "Klassische PC Big Box (18 × 23 × 4 cm) mit Handbuch und Disc. Stanzvorlage und Cover:", show_dvd_d: "DVD-Hülle mit Design-Studio-Inlay (27,6 × 18,3 cm). Gestalte deins hier:", show_bd_d: "Blu-ray-Hülle mit Design-Studio-Inlay (26,9 × 14,8 cm). Gestalte deins hier:", show_cd_d: "CD-Jewelcase: Front 12 × 12 cm, Back-Tray. Gestalte deins hier:", show_gb_d: "Game-Boy-Schachtel (12,5 × 12,5 × 2,3 cm, wie im Box Studio) – Klick dreht sie um.", show_n64_d: "N64-Schachtel (ca. 19,5 × 14,5 × 4,8 cm) – Klick dreht sie um. Studio in Planung.",
+
         show_all: "Alle {n} Studios anzeigen", show_less: "Weniger anzeigen",
         typewriter: `Warum Physical Release Studio?
 In Zeiten von rein digitalen Lizenzen und sich schließenden Online-Stores wollen wir Lieblingsspielen die physische Wertschätzung zurückgeben, die sie verdienen. 
@@ -981,9 +994,9 @@ Mit diesem Studio kannst du DRM-freie Spiele, Indie-Titel und eigene Backups in 
     function countStatus() {
       const n = (sel) => document.querySelectorAll(sel).length;
       const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
-      set('statReady', n('.badge-ready-text'));
+      set('statReady', n('[data-status="ready"]'));
       set('statBeta', n('.st-beta'));
-      set('statDev', n('.planned-chip'));
+      set('statDev', n('[data-status="planned"]'));
     }
 
     // Karten-Raster einklappen, wenn sehr viele Studios vorhanden sind (greift erst ab data-collapse + 1 Karten)
@@ -1148,6 +1161,57 @@ Mit diesem Studio kannst du DRM-freie Spiele, Indie-Titel und eigene Backups in 
       track.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
       track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1);}});
       window.addEventListener('resize',upd); upd();
+    })();
+
+    // ---- 3D-Showcase (lädt Three.js erst, wenn der Bereich in die Nähe kommt) ----
+    (function () {
+      var KINDS = [
+        { k: 'bigbox', links: [['studios/craft/bigbox-studio.html', 'open_box'], ['studios/design/design-studio.html', 'open_design']], d: 'show_bigbox_d' },
+        { k: 'dvd', links: [['studios/design/design-studio.html', 'open_design']], d: 'show_dvd_d' },
+        { k: 'bluray', links: [['studios/design/design-studio.html', 'open_design']], d: 'show_bd_d' },
+        { k: 'jewel', links: [['studios/design/design-studio.html', 'open_design']], d: 'show_cd_d' }
+      ];
+      var stage = document.getElementById('showStage'); if (!stage) return;
+      var canvasEl = document.getElementById('showCanvas'), cap = document.getElementById('showCap'), chips = document.querySelectorAll('#showChips .show-chip');
+      var viewer = null, sel = 0, started = false;
+      function tr(k) { var d = (typeof i18n !== 'undefined' && i18n[currentLang]) || {}; return d[k] || ''; }
+      function update() {
+        chips.forEach(function (c, i) { c.classList.toggle('on', i === sel); });
+        var k = KINDS[sel]; cap.textContent = tr(k.d) + ' ';
+        k.links.forEach(function (l, n) { if (n) cap.appendChild(document.createTextNode(' · ')); var a = document.createElement('a'); a.href = l[0]; a.textContent = tr(l[1]) + ' →'; cap.appendChild(a); });
+        syncTools();
+      }
+      function fail() { document.getElementById('showFail').hidden = false; document.getElementById('showHint').hidden = true; canvasEl.style.visibility = 'hidden'; document.getElementById('showChips').style.display = 'none'; document.getElementById('showTools').style.display = 'none'; }
+      function load(src) { return new Promise(function (ok, no) { var el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
+      function wireTools() {
+        function $(id) { return document.getElementById(id); }
+        $('tZoomIn').addEventListener('click', function () { viewer.zoomBy(1.2); });
+        $('tZoomOut').addEventListener('click', function () { viewer.zoomBy(1 / 1.2); });
+        document.querySelectorAll('#showTools [data-view]').forEach(function (b) { b.addEventListener('click', function () { viewer.view(b.getAttribute('data-view')); }); });
+        var inp = $('fArt'), side = 'front';
+        document.querySelectorAll('#showTools [data-up]').forEach(function (b) { b.addEventListener('click', function () { side = b.getAttribute('data-up'); inp.value = ''; inp.click(); }); });
+        var VIEW = { wrap: 'front', front: 'front', back: 'back', spine: 'left', side: 'right', top: 'top', bottom: 'bottom' };
+        inp.addEventListener('change', function () { var f = inp.files && inp.files[0]; if (!f) return; var sd = side; viewer.loadArt(sd, f).then(function () { viewer.view(VIEW[sd] || 'front'); }).catch(function () { alert(tr('show_art_err')); }); });
+        $('tReset').addEventListener('click', function () { viewer.resetArt(); viewer.view('front'); });
+        syncTools();
+      }
+      function syncTools() {
+        var k = KINDS[sel].k;
+        document.querySelectorAll('#showTools [data-only]').forEach(function (b) { b.hidden = b.getAttribute('data-only') !== k; });
+        document.querySelectorAll('#showTools [data-not]').forEach(function (b) { b.hidden = b.getAttribute('data-not') === k; });
+      }
+      function init() {
+        if (started) return; started = true;
+        load('assets/vendor/three/three.min.js').then(function () { return load('assets/showcase-art.js').catch(function () {}); }).then(function () { return load('assets/case-viewer.js'); }).then(function () {
+          viewer = PRSCaseViewer.mount(canvasEl, { kinds: KINDS.map(function (k) { return k.k; }), start: 0, label: 'PC Big Box, DVD, Blu-ray, CD', onSelect: function (i) { sel = i; update(); syncTools(); }, onFail: fail });
+          if (!viewer) fail();
+          else wireTools();
+        }).catch(fail);
+      }
+      chips.forEach(function (c, i) { c.addEventListener('click', function () { if (viewer) viewer.select(i); else { sel = i; update(); } }); });
+      if ('IntersectionObserver' in window) { new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { init(); ob.disconnect(); } }, { rootMargin: '400px' }).observe(stage); } else init();
+      var prevSet = window.setLanguage; window.setLanguage = function (l) { prevSet(l); update(); };
+      update();
     })();
   </script>
   <script src="./assets/legal-note.js" defer></script>
