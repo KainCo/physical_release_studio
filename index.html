@@ -227,6 +227,37 @@ body::after{content:'';position:fixed;inset:0;z-index:100;pointer-events:none;ba
 .sq-a{font-size:11px;letter-spacing:.02em}
 .step{font-size:13px;letter-spacing:0}
 
+/* ---- phone / small screens ---- */
+html,body{overflow-x:hidden}
+@media(max-width:900px){
+ .top{padding:18px 20px 6px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:10px 20px 48px}
+ .hero-text,.hero-viz{min-width:0}
+ .hero-text{padding-top:6px}
+ .kickrow{max-width:none}
+ .hero h1{font-size:clamp(1.5rem,7.2vw,2.4rem);min-height:3.6em}
+ .btns{flex-wrap:wrap}
+ .btn{flex:1 1 100%;justify-content:center;font-size:13px}
+ .sq-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .sq-a{width:100%;height:auto;aspect-ratio:1;font-size:10px;padding:0 2px}
+ .sq-a svg{width:28px;height:28px}
+ .tip{display:none}
+ .show-canvas{height:320px}
+ .show-bar{padding:10px 12px;gap:6px 14px}
+ .show-chips{gap:14px}
+ .show-cap{width:100%}
+ .show-tools{padding:10px 12px}
+ .steps{flex-direction:column;align-items:flex-start;gap:0;padding:6px 20px}
+ .steps .arr{display:none}
+ .step{padding:12px 0}
+ .more-wrap,.why{padding-left:20px;padding-right:20px}
+ .mat-cols{grid-template-columns:minmax(0,1fr)}
+ .foot{padding:20px}
+ .foot-row{flex-direction:column}
+ .foot-links{gap:8px 16px}
+ #astro{opacity:.7}
+}
+
 </style>
 </head>
 <body>
