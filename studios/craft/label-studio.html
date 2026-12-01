@@ -485,40 +485,71 @@
         align-items: start !important; padding-top: 10mm !important; height: auto !important;
       }
     }
+
+    /* ===== Dark / toxic-green theme (passend zur Startseite) ===== */
+    :root{--bg:#0b0e0c;--card-bg:#131914;--border:#2a3a2d;--hover:#1a231c;--brand:#39ff14;--brand-accent:#39ff14;--text:#e8f0e8;--text-muted:#8fa593;--glow:0 0 18px rgba(57,255,20,.55)}
+    *{font-family:'JetBrains Mono',ui-monospace,monospace}
+    body{position:relative}
+    @media print{body::after{display:none!important}}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.5}
+    header{max-width:1024px;background:none;border:0;border-radius:0;padding:10px 4px;margin-bottom:14px}
+    .mark{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)}
+    .mark .logo{width:44px;height:44px;fill:none;stroke:var(--brand);stroke-width:2;filter:drop-shadow(0 0 6px rgba(57,255,20,.6))}
+    .mark .disc{fill:rgba(57,255,20,.12)}.mark .hole{fill:var(--bg)}
+    .mark-t{display:flex;flex-direction:column;gap:3px;line-height:1}
+    .mark-t b{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
+    .mark-t small{font-family:'OCRA','JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted)}
+    .btn-index{background:transparent;border:1px solid var(--border);border-radius:0;font-weight:500;color:var(--text-muted)}
+    .btn-index:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--glow)}
+    .lang-switcher{background:transparent;border:1px solid var(--border);border-radius:0;padding:0}
+    .lang-btn{border-radius:0;padding:5px 10px;font-weight:500}
+    .lang-btn+.lang-btn{border-left:1px solid var(--border)}
+    .lang-btn.active{background:var(--brand);color:#07100a;box-shadow:0 0 10px -2px var(--brand)}
+    .ui-container,.preview-wrapper{border-radius:0;box-shadow:none;border:1px solid var(--border);border-top:2px solid var(--brand)}
+    .header-title{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase}
+    .header-title::before{content:'> ';color:var(--brand);text-shadow:var(--glow)}
+    .sub-title{color:var(--text-muted)}
+    .select-row select,.select-row input[type=number],.controls-grid input[type=number]{border-radius:0}
+    .select-row select:focus,input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+    .upload-card{border-radius:0;border:1px dashed var(--border)}
+    .upload-card.active{border-color:var(--brand)}
+    .upload-card label{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+    .upload-card input[type=file]::file-selector-button{background:var(--card-bg);color:var(--text);border:1px solid var(--border);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer;font-family:inherit}
+    .upload-card input[type=file]::file-selector-button:hover{border-color:var(--brand);color:var(--brand)}
+    .controls-grid{border-radius:0}
+    .control-group label{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;letter-spacing:.1em}
+    .btn-small,.nudge-grid button{border-radius:0}
+    .btn-small:hover,.nudge-grid button:hover{border-color:var(--brand);color:var(--brand)}
+    input[type=range]{accent-color:var(--brand)}
+    input[type=checkbox]{accent-color:var(--brand)}
+    .btn-print{background:var(--brand);color:#07100a;border-radius:0;box-shadow:var(--glow);font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+    .btn-print:hover{background:#6bff4d}
+    .frame-container{border-radius:0}
+    .frame-label,.frame-container.active-target{border-color:var(--brand);box-shadow:0 0 18px rgba(57,255,20,.4)}
+    .dpi-badge{border-radius:0}.tag{border-radius:0!important}
+    .tag.ok{background:rgba(57,255,20,.12);color:var(--brand);border-color:rgba(57,255,20,.35)}
+    .dpi-badge.green{background:rgba(57,255,20,.12);color:var(--brand);border-color:rgba(57,255,20,.35)}
+    .dpi-scale-wrapper{background:var(--border);border-radius:0}
+    .scale-green{background:var(--brand)}
+    .studio-foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:4px 0 8px;font-size:12px;color:var(--text-muted)}
+    .studio-foot a{color:var(--text);text-decoration:none}.studio-foot a:hover{color:var(--brand);text-decoration:underline}
+    .prs-legal-note{background:transparent!important;color:var(--text-muted)!important;font-family:'JetBrains Mono',monospace!important}
+    @media(max-width:700px){header{flex-direction:column;align-items:flex-start}.header-actions{width:100%;justify-content:space-between}.select-row select{min-width:0;width:100%}.select-row label.fld{width:100%}}
   </style>
 </head>
 <body>
 
   <header>
-    <a href="../../index.html" class="btn-index">
-      <i class="fa-solid fa-arrow-left"></i>
-      <span data-i18n="nav_index">Back to Overview</span>
+    <a class="mark" href="../../index.html" aria-label="Physical Release Studio">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8"/><path d="M9 2v36"/><g class="disc"><circle cx="23.5" cy="20" r="10"/><circle cx="23.5" cy="20" r="3" class="hole"/></g></svg>
+      <span class="mark-t"><b>Physical Release</b><small>Label Studio</small></span>
     </a>
-
-    <a href="#" class="brand-title">
-      <i class="fa-solid fa-compact-disc"></i>
-      <div>
-        <div style="font-weight: 800; font-size: 1rem;">PHYSICAL RELEASE</div>
-        <div style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Cart Label Studio <p>&copy; 2026 KainCo. All rights reserved.</p></div>
-      </div>
-    </a>
-
     <div class="header-actions">
+      <a href="../../index.html" class="btn-index"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav_index">Back to Overview</span></a>
       <div class="lang-switcher">
         <button id="lang-en" onclick="setLanguage('en')" class="lang-btn active">EN</button>
         <button id="lang-de" onclick="setLanguage('de')" class="lang-btn">DE</button>
       </div>
-	
-	    <!-- PayPal Button mit dynamischem Text via data-i18n -->
-      <a href="https://paypal.me/kainco" target="_blank" rel="noopener noreferrer" 
-         style="background: #0070ba; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-        <i class="fa-brands fa-paypal"></i> <span data-i18n="btn_donation">Donation</span>
-      </a>
-	    <!-- Ko-Fi Button -->
-      <a href="https://ko-fi.com/kainco" target="_blank" rel="noopener noreferrer" 
-         style="background: #ff5e5b; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-        <i class="fa-solid fa-mug-hot"></i> Support
-      </a>
     </div>
   </header>
 
@@ -586,7 +617,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
           <label style="margin: 0;" data-i18n="lbl_nudge">Nudge Position</label>
           <div class="btn-row" style="gap: 2px;">
-            <button id="step-1" class="btn-small" style="padding: 2px 6px; background: var(--brand);" onclick="setNudgeStep(1)">1px</button>
+            <button id="step-1" class="btn-small" style="padding: 2px 6px; background: var(--brand); color:#07100a;" onclick="setNudgeStep(1)">1px</button>
             <button id="step-5" class="btn-small" style="padding: 2px 6px;" onclick="setNudgeStep(5)">5px</button>
             <button id="step-10" class="btn-small" style="padding: 2px 6px;" onclick="setNudgeStep(10)">10px</button>
           </div>
@@ -636,7 +667,7 @@
         <div class="placeholder" id="ph-label" data-i18n="ph_select">Select file above</div>
         <img id="img-label" class="cover-img" style="display:none;" alt="Label">
         <div class="fold-line" id="foldLine"></div>
-        <svg id="outlineSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;" preserveAspectRatio="none"><path id="outlinePath" d="" fill="none" stroke="#2563eb" stroke-width="4"/></svg>
+        <svg id="outlineSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;" preserveAspectRatio="none"><path id="outlinePath" d="" fill="none" stroke="#39ff14" stroke-width="4"/></svg>
       </div>
     </div>
   </div>
@@ -649,6 +680,13 @@
       <button onclick="closePrint()" style="padding: 10px 20px; background: #6b7280; color: white; border: none; border-radius: 6px; cursor: pointer;" data-i18n="btn_close">Close</button>
     </div>
     <div class="print-container sheet" id="printSheet"></div>
+  </div>
+
+  <div class="studio-foot no-print">
+    <span>&copy; 2026 KainCo</span>
+    <a href="https://paypal.me/kainco" target="_blank" rel="noopener noreferrer">PayPal</a>
+    <a href="https://ko-fi.com/kainco" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+    <a href="https://discord.gg/cpxGkNTYXU" target="_blank" rel="noopener noreferrer">Discord</a>
   </div>
 
   <canvas id="canvas-label" style="display:none;"></canvas>
@@ -881,7 +919,7 @@
       currentNudgeStep = step;
       [1, 5, 10].forEach(s => {
         const b = document.getElementById(`step-${s}`);
-        b.style.background = s === step ? 'var(--brand)' : 'var(--card-bg)';
+        b.style.background = s === step ? 'var(--brand)' : 'var(--card-bg)'; b.style.color = s === step ? '#07100a' : '';
         b.style.color = s === step ? 'white' : 'var(--text-muted)';
       });
     }
