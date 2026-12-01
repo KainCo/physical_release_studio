@@ -543,37 +543,64 @@
 
       .print-sheet.is-last { break-after: auto; page-break-after: auto; }
     }
+
+    /* ===== Dark / toxic-green theme (passend zur Startseite) ===== */
+    :root{--bg:#0b0e0c;--card-bg:#131914;--border:#2a3a2d;--hover:#1a231c;--brand:#39ff14;--brand-accent:#39ff14;--text:#e8f0e8;--text-muted:#8fa593;--glow:0 0 18px rgba(57,255,20,.55)}
+    *{font-family:'JetBrains Mono',ui-monospace,monospace}
+    @media print{body::after{display:none!important}}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.5}
+    header{max-width:1024px;background:none;border:0;border-radius:0;padding:10px 4px;margin-bottom:14px}
+    .prs-mark{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)}
+    .prs-mark .logo{width:44px;height:44px;fill:none;stroke:var(--brand);stroke-width:2;filter:drop-shadow(0 0 6px rgba(57,255,20,.6))}
+    .prs-mark .disc{fill:rgba(57,255,20,.12)}.prs-mark .hole{fill:var(--bg)}
+    .prs-mark-t{display:flex;flex-direction:column;gap:3px;line-height:1}
+    .prs-mark-t b{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
+    .prs-mark-t small{font-family:'OCRA','JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted)}
+    .btn-index{background:transparent;border:1px solid var(--border);border-radius:0;font-weight:500;color:var(--text-muted)}
+    .btn-index:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--glow)}
+    .lang-switcher{background:transparent;border:1px solid var(--border);border-radius:0;padding:0}
+    .lang-btn{border-radius:0;padding:5px 10px;font-weight:500}
+    .lang-btn+.lang-btn{border-left:1px solid var(--border)}
+    .lang-btn.active,.tab-btn.active,.btn-small.on{background:var(--brand);color:#07100a;box-shadow:0 0 10px -2px var(--brand)}
+    .ui-container,.preview-wrapper{border-radius:0;box-shadow:none;border:1px solid var(--border);border-top:2px solid var(--brand)}
+    .header-title{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase}
+    .header-title::before{content:'> ';color:var(--brand);text-shadow:var(--glow)}
+    .sub-title{color:var(--text-muted)}
+    .upload-cards{border-radius:0!important}
+    .option-card,.upload-card,.controls-grid,.tabs,.tab-btn,.btn-small,.nudge-grid button,.dpi-badge,.dpi-scale-wrapper,select,input[type=number],input[type=text]{border-radius:0!important}
+    .option-card label,.upload-card label,.control-group label{font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;letter-spacing:.06em}
+    select:focus,input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+    input[type=file]::file-selector-button{background:var(--card-bg);color:var(--text);border:1px solid var(--border);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer;font-family:inherit}
+    input[type=file]::file-selector-button:hover{border-color:var(--brand);color:var(--brand)}
+    .btn-small:hover,.nudge-grid button:hover,.btn-index:hover{border-color:var(--brand);color:var(--brand)}
+    .btn-small.on:hover{color:#07100a}
+    input[type=range],input[type=checkbox]{accent-color:var(--brand)}
+    .btn-print{background:var(--brand);color:#07100a;border-radius:0;box-shadow:var(--glow);font-family:'OCRA','JetBrains Mono',monospace;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+    .btn-print:hover{background:#6bff4d}
+    .frame-container,.frame-container.active-target{border-radius:0}
+    .frame-container.active-target{border-color:var(--brand);box-shadow:0 0 18px rgba(57,255,20,.4)}
+    .dpi-badge.green{background:rgba(57,255,20,.12);color:var(--brand);border-color:rgba(57,255,20,.35)}
+    .dpi-scale-wrapper{background:var(--border)}
+    .scale-green{background:var(--brand)}
+    .studio-foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:4px 0 8px;font-size:12px;color:var(--text-muted)}
+    .studio-foot a{color:var(--text);text-decoration:none}.studio-foot a:hover{color:var(--brand);text-decoration:underline}
+    .prs-legal-note{background:transparent!important;color:var(--text-muted)!important;font-family:'JetBrains Mono',monospace!important}
+    @media(max-width:700px){header{flex-direction:column;align-items:flex-start}.header-actions{width:100%;justify-content:space-between}}
   </style>
 </head>
 <body>
 
   <header>
-    <a href="../../index.html" class="btn-index">
-      <i class="fa-solid fa-arrow-left"></i>
-      <span data-i18n="nav_index">Zurück zur Übersicht</span>
+    <a class="prs-mark" href="../../index.html" aria-label="Physical Release Studio">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8"/><path d="M9 2v36"/><g class="disc"><circle cx="23.5" cy="20" r="10"/><circle cx="23.5" cy="20" r="3" class="hole"/></g></svg>
+      <span class="prs-mark-t"><b>Physical Release</b><small>Booklet Studio</small></span>
     </a>
-
-    <a href="#" class="brand-title">
-      <i class="fa-solid fa-book-open"></i>
-      <div>
-        <div style="font-weight: 800; font-size: 1rem;">PHYSICAL RELEASE</div>
-        <div style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Booklet Studio <p>&copy; 2026 KainCo. Alle Rechte vorbehalten.</p></div>
-      </div>
-    </a>
-
     <div class="header-actions">
+      <a href="../../index.html" class="btn-index"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav_index">Zurück zur Übersicht</span></a>
       <div class="lang-switcher">
         <button id="lang-en" onclick="setLanguage('en')" class="lang-btn">EN</button>
         <button id="lang-de" onclick="setLanguage('de')" class="lang-btn active">DE</button>
       </div>
-      <a href="https://paypal.me/kainco" target="_blank" rel="noopener noreferrer"
-         style="background: #0070ba; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-        <i class="fa-brands fa-paypal"></i> <span data-i18n="btn_donation">Spende</span>
-      </a>
-      <a href="https://ko-fi.com/kainco" target="_blank" rel="noopener noreferrer"
-         style="background: #ff5e5b; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-        <i class="fa-solid fa-mug-hot"></i> Support
-      </a>
     </div>
   </header>
 
@@ -601,7 +628,7 @@
 
     <!-- PDF / GOG Booklet Import Card -->
     <div class="option-card">
-      <label for="pdfImportInput"><i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i> <span data-i18n="lbl_pdf_import">GOG / PDF Booklet Import (Autom. Doppelseiten-Split):</span></label>
+      <label for="pdfImportInput"><i class="fa-solid fa-file-pdf" style="color: var(--brand);"></i> <span data-i18n="lbl_pdf_import">GOG / PDF Booklet Import (Autom. Doppelseiten-Split):</span></label>
       <input type="file" id="pdfImportInput" accept="application/pdf" onchange="importPDFBooklet(event)">
       <div class="layout-info" id="importStatus"></div>
     </div>
@@ -719,6 +746,13 @@
   <!-- Dynamic Preview Wrapper -->
   <div class="preview-wrapper" id="preview-wrapper"></div>
 
+  <div class="studio-foot no-print">
+    <span>&copy; 2026 KainCo</span>
+    <a href="https://paypal.me/kainco" target="_blank" rel="noopener noreferrer">PayPal</a>
+    <a href="https://ko-fi.com/kainco" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+    <a href="https://discord.gg/cpxGkNTYXU" target="_blank" rel="noopener noreferrer">Discord</a>
+  </div>
+
   <!-- Print Screen -->
   <div id="printScreen">
     <div style="padding: 10px; text-align: center; background: #f3f4f6; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;" class="no-print">
@@ -736,7 +770,7 @@
     const MM = 25.4, DPI = 300;
     const SHEET_W = 297, SHEET_H = 210;     // A4 landscape (nominal)
     const MARK_LEN = 5;                     // crop mark length in mm
-    const MAX_PAGES = 24;
+    const MAX_PAGES = 64;
 
     const FORMATS = {
       cd:     { w: 12.0, h: 12.0 },
@@ -805,7 +839,7 @@
         alert_no_image: "Please select at least one image for the booklet!",
         alert_import_success: "Successfully imported and split spreads from PDF booklet!",
         alert_no_pdfjs: "The PDF library could not be loaded (internet connection?).",
-        alert_too_many: "The PDF has more than 24 pages – only the first 24 were imported.",
+        alert_too_many: "The PDF has more than {n} pages – only the first {n} were imported.",
         alert_nofit: "This size does not fit on one A4 sheet (landscape).",
         info_layout: "{pages} pages → {sheets} sheet(s) A4 · uses {util} % of the sheet",
         info_nofit: "⚠ Does not fit on A4 landscape (spread {w} × {h} mm incl. overscan)",
@@ -854,7 +888,7 @@
         alert_no_image: "Bitte wähle mindestens ein Bild für das Booklet aus!",
         alert_import_success: "PDF erfolgreich importiert und Doppelseiten aufgeteilt!",
         alert_no_pdfjs: "Die PDF-Bibliothek konnte nicht geladen werden (Internetverbindung?).",
-        alert_too_many: "Das PDF hat mehr als 24 Seiten – es wurden nur die ersten 24 importiert.",
+        alert_too_many: "Das PDF hat mehr als {n} Seiten – es wurden nur die ersten {n} importiert.",
         alert_nofit: "Dieses Format passt nicht auf ein A4-Blatt (quer).",
         info_layout: "{pages} Seiten → {sheets} Blatt A4 · nutzt {util} % der Blattfläche",
         info_nofit: "⚠ Passt nicht auf A4 quer (Doppelseite {w} × {h} mm inkl. Überstand)",
@@ -1325,8 +1359,10 @@
         const f = fmt();
         const targetW = Math.round(f.w * 10 / MM * DPI), targetH = Math.round(f.h * 10 / MM * DPI);   // FORMATS are in cm
         const urls = [];
+        let truncated = false;
 
-        for (let i = 1; i <= pdf.numPages && urls.length < MAX_PAGES; i++) {
+        for (let i = 1; i <= pdf.numPages; i++) {
+          if (urls.length >= MAX_PAGES) { truncated = true; break; }
           status.textContent = t('info_importing', { i, n: pdf.numPages });
           const page = await pdf.getPage(i);
           const v1 = page.getViewport({ scale: 1 });
@@ -1345,7 +1381,7 @@
           if (spread) {
             const half = Math.floor(canvas.width / 2);
             for (const x0 of [0, half]) {
-              if (urls.length >= MAX_PAGES) break;
+              if (urls.length >= MAX_PAGES) { truncated = true; break; }
               const c = document.createElement('canvas');
               c.width = half; c.height = canvas.height;
               c.getContext('2d').drawImage(canvas, x0, 0, half, canvas.height, 0, 0, half, canvas.height);
@@ -1368,7 +1404,7 @@
           refreshFrame(key);
         }
         status.textContent = '';
-        if (pdf.numPages > 0 && urls.length >= MAX_PAGES) alert(t('alert_too_many'));
+        if (truncated) alert(t('alert_too_many', { n: MAX_PAGES }));
         else alert(t('alert_import_success'));
       } catch (err) {
         status.textContent = String(err && err.message ? err.message : err);
