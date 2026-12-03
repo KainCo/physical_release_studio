@@ -94,6 +94,9 @@ def main():
         data = base64.b64encode(read(os.path.join(SRC, 'fonts', fn), 'rb')).decode('ascii')
         fonts.append("@font-face{font-family:'%s';src:url(data:font/woff;base64,%s) format('woff');font-weight:%s;font-style:normal;font-display:swap}" % (family, data, weight))
 
+    ocra = base64.b64encode(read(os.path.join(SRC, 'fonts', 'OCRA.woff'), 'rb')).decode('ascii')
+    fonts.append("/* OCR-A (John Sauter, Public Domain) */\n@font-face{font-family:'OCRA';src:url(data:font/woff;base64,%s) format('woff');font-weight:400;font-style:normal;font-display:swap}" % ocra)
+
     html = read(os.path.join(SRC, 'index.template.html'))
     html = once(html, '/*__FONTS_CSS__*/', '\n'.join(fonts))
     html = once(html, '/*__LEGAL_JS__*/', legal)

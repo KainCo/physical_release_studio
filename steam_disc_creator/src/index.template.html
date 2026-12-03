@@ -13,130 +13,202 @@
 -->
 <style>
 /*__FONTS_CSS__*/
-:root{
-  --bg:#090d16; --card:#111726; --border:#1f293d; --text:#f1f5f9; --muted:#94a3b8;
-  --accent:#3b82f6; --accent-2:#8b5cf6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --field:#0b1020;
-}
+/* ===== Physical Release Studio – dunkles Grün-Design (wie Startseite & Studios) ===== */
+:root{--bg:#0b0e0c;--card:#131914;--panel:#131914;--border:#2a3a2d;--line:#2a3a2d;--text:#e8f0e8;--muted:#8fa593;--accent:#39ff14;--accent-2:#39ff14;--brand:#39ff14;--ok:#39ff14;--warn:#fbbf24;--bad:#f87171;--field:#0b0e0c;--btn:#1a231c;--glow:0 0 18px rgba(57,255,20,.55)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 420px at 50% -80px,rgba(59,130,246,.16),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.mono,code,.lang,.brand small{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-a{color:#60a5fa}
-a:hover{color:#93c5fd}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(9,13,22,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#a855f7 55%,#ec4899);box-shadow:0 6px 16px -4px rgba(59,130,246,.5);display:grid;place-items:center;font-size:20px;line-height:1}
-.brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.04em;line-height:1.1}
-.brand small{color:var(--accent);font-weight:700;font-size:11px;line-height:1;letter-spacing:.16em;text-transform:uppercase}
-.hub{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px;border:1px solid var(--border);border-radius:9px;margin-right:auto;margin-left:14px;background:var(--card)}
-.hub:hover{color:#fff;border-color:var(--accent)}
-.lang{display:flex;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:3px;font-weight:700;font-size:12px}
-.lang button{border:0;background:none;color:var(--muted);padding:5px 10px;border-radius:7px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--accent);color:#fff}
-main{padding:28px 0 56px}
-h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 8px;background:linear-gradient(135deg,#60a5fa,#a855f7 55%,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-h2{font-size:18px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#a855f7);color:#fff;font-size:13px;font-weight:700}
-.lead{color:var(--muted);margin:0 0 20px;max-width:70ch}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:0 0 16px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.5}
+@media print{body::after{display:none}}
+a{color:var(--accent)}
+a:hover{text-shadow:0 0 10px rgba(57,255,20,.6)}
 .hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.ocr,.brand-t b,.brand-t small,h1,h2,legend,label.f,.btn.cta,.primary{font-family:"OCRA","JetBrains Mono",ui-monospace,monospace;font-weight:400}
+header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:22px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);margin-right:auto}
+.brand:hover{text-shadow:none}
+.brand .logo{width:44px;height:44px;fill:none;stroke:var(--accent);stroke-width:2;flex:none;filter:drop-shadow(0 0 6px rgba(57,255,20,.6))}
+.brand .disc{fill:rgba(57,255,20,.12)}.brand .hole{fill:var(--bg)}
+.brand-t{display:flex;flex-direction:column;gap:3px;line-height:1}
+.brand-t b{font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
+.brand-t small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.hub{border:1px solid var(--border);color:var(--muted);padding:6px 12px;font-size:12.5px;text-decoration:none;background:transparent}
+.hub:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow);text-shadow:none}
+.lang{display:inline-flex;border:1px solid var(--border);font-size:12px;background:transparent;padding:0}
+.lang button{border:0;background:none;color:var(--muted);padding:5px 10px;cursor:pointer;font:inherit;border-radius:0;margin:0}
+.lang button+button{border-left:1px solid var(--border)}
+.lang button.on,.lang button[aria-pressed=true]{background:var(--accent);color:#07100a;box-shadow:0 0 10px -2px var(--accent);font-weight:700}
+h1{font-size:1.6rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;margin:0 0 10px;color:var(--text);-webkit-text-fill-color:currentColor;background:none}
+h1::before{content:'> ';color:var(--accent);text-shadow:var(--glow)}
+.lead{color:var(--muted);margin:0 0 20px;max-width:70ch}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent)}
+input[type=checkbox],input[type=radio],progress{accent-color:var(--accent)}
+input[type=file]{color:var(--muted);max-width:100%;font:inherit;font-size:12px}
+input[type=file]::file-selector-button{font:inherit;font-size:12px;color:var(--text);background:var(--btn);border:1px solid var(--border);border-radius:0;padding:6px 12px;margin-right:10px;cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--accent);color:var(--accent)}
+input[type=text],input[type=number],select{width:100%;background:var(--field);color:var(--text);border:1px solid var(--border);border-radius:0;padding:9px 11px;font:inherit}
+input::placeholder{color:#5d6f60}
+select option{background:#131914;color:#e8f0e8}
+code,kbd{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--field);border:1px solid var(--border);border-radius:0;padding:1px 6px;font-size:12.5px}
+.studio-foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:0 0 14px;font-size:12px;color:var(--muted)}
+.studio-foot a{color:var(--text);text-decoration:none}.studio-foot a:hover{color:var(--accent);text-decoration:underline}
+.prs-legal-note{background:transparent!important;color:var(--muted)!important;font-family:"JetBrains Mono",monospace!important}
+@media (max-width:600px){h1{font-size:1.25rem}.brand-t small{letter-spacing:.2em}header.top .wrap{flex-direction:column;align-items:flex-start}}
+/* ---- einklappbare Abschnitte (natives <details>, funktioniert auch ohne JavaScript) ---- */
+details.acc{background:var(--card);border:1px solid var(--border);margin:0 0 12px}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px;font-weight:600;user-select:none;-webkit-user-select:none}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .15s;flex:none}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+details.acc>summary:hover{color:var(--accent)}
+details.acc[open]>summary{border-bottom:1px solid var(--border)}
+details.acc>summary .ic{margin:0;color:var(--accent)}
+.acc-b{padding:16px;font-size:13px}
+.acc-b>p:first-child{margin-top:0}
+details.acc.info{border-color:rgba(57,255,20,.35);background:rgba(57,255,20,.05)}
+details.acc.warn{border-color:#92610d;background:rgba(251,191,36,.07)}
+details.acc.warn>summary .ic{color:var(--warn)}
+details.step{border-top:2px solid var(--accent);background:var(--card)}
+details.step>summary{padding:16px 20px}
+details.step>summary h2,details.step>summary .lg{margin:0;flex:1}
+details.step>.acc-b{padding:18px 20px 20px;font-size:inherit}
+.lg{font-family:"OCRA","JetBrains Mono",monospace;font-weight:400;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase}
+.lock-msg{display:none;margin:0;color:var(--muted)}
+.locked>summary{opacity:.75}
+.locked>summary h2::after{content:'';display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa593' stroke-width='2'%3E%3Crect x='5' y='11' width='14' height='9' rx='1'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") no-repeat center/contain}
+.locked>.acc-b>*:not(.lock-msg){display:none!important}
+.locked>.acc-b>.lock-msg{display:block}
+/* Piktogramme (Linien-Icons wie auf der Startseite) */
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:8px;flex:none}
+/* ---- Asteroiden-Band + Kommandozeilen-Intro ---- */
+body{position:relative}
+.astro-band{position:absolute;top:0;left:0;right:0;height:380px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.astro-band canvas{display:block;width:100%;height:100%;opacity:.8}
+header.top,main,.window{position:relative;z-index:1}
+.cmd{margin:0 0 22px;font-size:14px;line-height:1.7;color:var(--accent);text-shadow:0 0 10px rgba(57,255,20,.45)}
+.cmd div{min-height:1.7em}
+.cur{display:inline-block;width:.55em;height:1em;margin-left:.15em;background:var(--accent);vertical-align:-.12em;box-shadow:var(--glow);animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+.primary[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.primary[disabled]:hover{background:var(--cta);color:#fff;border-color:var(--cta-line)}
+.lockhint{margin-top:8px}
+@media(max-width:600px){.astro-band{height:300px}.cmd{font-size:13px}}
+/* ---- Fortschritts-Disc + Terminal-Quittungen ---- */
+.rail{position:sticky;top:0;z-index:30;background:rgba(11,14,12,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);border-top:1px solid var(--border)}
+.rail .wrap{padding-top:6px;padding-bottom:6px}
+.rail-b{display:flex;align-items:center;gap:14px;background:none!important;border:0!important;color:var(--text);cursor:pointer;font:inherit;padding:0!important;text-align:left;width:100%;box-shadow:none!important}
+.rail-svg{width:78px;height:37px;flex:none;overflow:visible}
+.rarc{fill:none;stroke:var(--border);stroke-width:4.5;transition:stroke .3s,filter .3s}
+.rarc.on{stroke:var(--accent);filter:drop-shadow(0 0 3px rgba(57,255,20,.8))}
+.rhole{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
+.rcase{fill:none;stroke:var(--muted);stroke-width:2}
+.rail.done rect.rcase{fill:#0b0e0c}
+.rail.done .rcase{stroke:var(--accent);filter:drop-shadow(0 0 4px rgba(57,255,20,.7))}
+.rdisc{transform-box:view-box;transform-origin:20px 20px}
+.rail.done .rdisc{transform:translate(26px,0)}
+@media (prefers-reduced-motion:no-preference){.rail.done .rdisc{animation:dslide 1.5s ease-in-out}}
+@keyframes dslide{0%{transform:translate(0,0) rotate(0)}70%{transform:translate(22px,0) rotate(540deg)}100%{transform:translate(26px,0) rotate(720deg)}}
+.rail-t{display:flex;flex-direction:column;gap:2px;line-height:1.25;min-width:0}
+.rail-t b{font-family:"OCRA","JetBrains Mono",monospace;font-weight:400;font-size:1rem;letter-spacing:.12em;color:var(--accent);text-shadow:var(--glow)}
+.rail-t small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-b:hover small{color:var(--accent)}
+.receipt{margin:-6px 0 14px;padding:0 4px;font-size:12px;line-height:1.5;color:var(--accent);text-shadow:0 0 8px rgba(57,255,20,.4);word-break:break-word}
+.receipt .cur{width:.5em;height:.9em;margin-left:.1em}
+details.step{scroll-margin-top:60px}
+/* Fortschrittsbalken aus Blöcken */
+progress{-webkit-appearance:none;appearance:none;border:1px solid var(--border);background:var(--field);height:16px}
+progress::-webkit-progress-bar{background:var(--field)}
+progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 12px);box-shadow:0 0 8px rgba(57,255,20,.5)}
+progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 12px)}
+.progress>div{background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 12px)!important}
+:root{--cta:#1b8fe0;--cta-line:#66c0f4;--cta-glow:rgba(102,192,244,.6)}
+main{padding:10px 0 56px}
+h2{font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--accent);color:var(--accent);font-size:13px;box-shadow:0 0 10px -3px var(--accent);flex:none}
+.card{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--accent);padding:20px;margin:0 0 16px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .grow{flex:1 1 260px;min-width:0}
-label.f{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
-input[type=text],input[type=number],select{width:100%;background:var(--field);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font:inherit}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input[type=file]{color:var(--muted);max-width:100%}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:linear-gradient(135deg,#2563eb,#a855f7);color:#fff;border-radius:12px;padding:11px 18px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px -8px rgba(99,102,241,.6)}
-.btn:hover{filter:brightness(1.1);color:#fff}
-.btn.sec{background:#1a2336;color:var(--text);border:1px solid var(--border);box-shadow:none;font-weight:600}
-.btn.sec:hover{border-color:var(--accent);color:var(--text);filter:none}
-.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.box{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--field)}
-.box.warn{border-color:#92610d;background:rgba(245,158,11,.08)}
-.box.info{border-color:#1e3a8a;background:rgba(59,130,246,.08)}
-.box.bad{border-color:#7f1d1d;background:rgba(239,68,68,.08)}
+label.f{display:block;font-size:.78rem;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cta-line);background:var(--cta);color:#fff;border-radius:0;padding:11px 18px;font:600 13px "JetBrains Mono",ui-monospace,monospace;cursor:pointer;text-decoration:none;box-shadow:0 0 18px -2px var(--cta-glow)}
+.btn:hover{background:var(--cta-line);color:#07121c;text-shadow:none}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none;font-weight:500}
+.btn.sec:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn[disabled]:hover{background:var(--cta);color:#fff}
+.box{border:1px solid var(--border);padding:12px 14px;background:var(--field)}
+.box.warn{border-color:#92610d;background:rgba(251,191,36,.07)}
+.box.info{border-color:rgba(57,255,20,.35);background:rgba(57,255,20,.05)}
+.box.bad{border-color:#7f1d1d;background:rgba(248,113,113,.08)}
 .box b.t{display:block;margin-bottom:4px}
+details.box>summary{color:var(--text)}
 ul.tight{margin:6px 0 0;padding-left:20px}
 ul.tight li{margin:2px 0}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 0}
-.kv div{background:var(--field);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.kv div{background:var(--field);border:1px solid var(--border);padding:10px 12px}
 .kv span{display:block;color:var(--muted);font-size:12px}
-.kv b{font-size:16px;word-break:break-word}
-.radio{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--field)}
+.kv b{font-size:15px;word-break:break-word;color:var(--accent)}
+.radio{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);padding:10px 12px;cursor:pointer;background:var(--field)}
 .radio input{margin-top:4px}
-.radio:has(input:checked){border-color:var(--accent);background:rgba(59,130,246,.08)}
+.radio:has(input:checked){border-color:var(--accent);background:rgba(57,255,20,.06)}
 .check{display:flex;gap:10px;align-items:flex-start}
 .check input{margin-top:5px;flex:none}
-table{width:100%;border-collapse:collapse;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
-th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.bar{height:10px;border-radius:6px;background:var(--field);border:1px solid var(--border);overflow:hidden;min-width:120px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.bar.full i{background:linear-gradient(90deg,#f59e0b,#ef4444)}
-progress{width:100%;height:14px;accent-color:var(--accent)}
-.pv{max-width:100%;border:1px solid var(--border);border-radius:10px;margin-top:10px;display:block}
-code{background:var(--field);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:12.5px}
-footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.bar{height:10px;background:var(--field);border:1px solid var(--border);overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:var(--accent);box-shadow:0 0 8px rgba(57,255,20,.6)}
+progress{width:100%;height:14px}
+.pv{max-width:100%;border:1px solid var(--border);margin-top:10px;display:block}
+footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
 footer a{margin:0 8px}
-@media (max-width:560px){h1{font-size:23px}.brand small{display:none}}
+footer .studio-foot a{margin:0}
+.how{border:1px solid rgba(57,255,20,.35);background:rgba(57,255,20,.05);padding:12px 16px;margin:0 0 18px;font-size:13px;line-height:1.6}
+.how b{font-family:"OCRA","JetBrains Mono",monospace;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-right:8px}
+.more{margin-top:22px}
 </style>
 </head>
 <body>
+<div class="astro-band" aria-hidden="true"><canvas id="astro"></canvas></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><span class="logo" aria-hidden="true">💿</span><span><b>PHYSICAL RELEASE</b><small>Steam Disc Creator</small></span></a>
+  <a class="brand" href="#top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8"/><path d="M9 2v36"/><g class="disc"><circle cx="23.5" cy="20" r="10"/><circle cx="23.5" cy="20" r="3" class="hole"/></g></svg><span class="brand-t"><b>Physical Release</b><small>Steam Disc Creator</small></span></a>
   <a class="hub hidden" id="hubLink" href="../../index.html" data-i="hub">← Übersicht</a>
   <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="false">EN</button><button type="button" id="l-de" aria-pressed="true">DE</button></div>
 </div></header>
 
 <main id="top"><div class="wrap">
   <h1 data-i="h1">Steam Disc Creator</h1>
-  <p class="lead" data-i="lead">Macht aus einem Spielordner ein Paket für CD, DVD, Blu-ray oder USB: Das Tool teilt die Dateien bei Bedarf auf mehrere Discs auf, und ein kleiner Installer fügt sie später wieder zusammen. Er kann das Spiel installieren, erkennt eine vorhandene Installation („Spiel starten“) und bringt einen Uninstaller mit.</p>
-  <details class="box info" style="margin:0 0 16px" id="sysReq">
-    <summary style="cursor:pointer;font-weight:700" data-i="reqT">Systemanforderungen</summary>
-    <div class="small" style="margin-top:8px" data-i="reqBody"></div>
-  </details>
-
-
-  <div class="box info" style="margin:0 0 16px">
-    <b class="t" data-i="privT">Alles bleibt auf deinem Rechner</b>
-    <span data-i="priv" class="small">Die Dateien werden ausschließlich lokal in deinem Browser gelesen. Es wird nichts hochgeladen, und das Tool lädt keine Inhalte von Dritten nach. Der erzeugte Installer baut ebenfalls keine Internetverbindung auf.</span>
-  </div>
-
-  <div class="box warn" style="margin:0 0 16px">
-    <b data-i="noCirc">Dieses Tool umgeht keinen Kopierschutz und ist nicht dafür gedacht, einen Kopierschutz zu umgehen oder zu entfernen.</b>
-    <span class="small" data-i="noCircX" style="display:block;margin-top:4px">Es verändert keine Spieldateien, sondern verpackt sie nur für Discs oder USB-Sticks (große Dateien werden geteilt und beim Installieren unverändert wieder zusammengesetzt). Gedacht ist es für private Sicherungskopien von Spielen, die du rechtmäßig besitzt. Das Tool enthält keine Spiele. Für Pakete, die Dritte damit erstellen oder weitergeben, ist der Autor nicht verantwortlich.</span>
-  </div>
-
+  <div class="cmd" id="cmd" aria-label="# Dein Spielordner. Auf Disc. # Teilt auf Discs. Installer inklusive."><div># Dein Spielordner. Auf Disc.</div><div># Teilt auf Discs. Installer inklusive.</div></div>
+  <div class="how"><b data-i="howT">So funktioniert’s</b> <span data-i="howB">Spielordner wählen, den Rest erledigt das Tool. Ergebnis: ein Ordner pro Disc (Disc 1, Disc 2 …) mit Installer, bereit zum Brennen.</span></div>
   <!-- 1 -->
-  <section class="card" id="s1">
-    <h2><span class="n">1</span><span data-i="s1">Spielordner wählen</span></h2>
-    <p class="muted small" data-i="s1h">Wähle den Ordner des Spiels, z. B. <code>…\steamapps\common\Spielname</code>. Er wird nicht verändert.</p>
+  <details class="acc step" id="s1" open><summary><h2><span class="n">1</span><span data-i="s1">Spielordner wählen</span></h2></summary><div class="acc-b">
+        <p class="muted small" data-i="s1h">Wähle den Ordner des Spiels, z. B. <code>…\steamapps\common\Spielname</code>. Er wird nicht verändert.</p>
     <div class="row">
-      <button class="btn" id="pick" type="button" data-i="pick">Ordner wählen …</button>
-      <label class="btn sec hidden" id="pickFallbackL"><span data-i="pick">Ordner wählen …</span><input type="file" id="pickFallback" webkitdirectory multiple hidden></label>
+      <button class="btn" id="pick" type="button" data-i="pick"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M3 11h18'/></svg>Ordner wählen …</button>
+      <label class="btn sec hidden" id="pickFallbackL"><span data-i="pick"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M3 11h18'/></svg>Ordner wählen …</span><input type="file" id="pickFallback" webkitdirectory multiple hidden></label>
     </div>
     <p class="muted small hidden" id="scanMsg" aria-live="polite"></p>
     <div class="kv hidden" id="sum"></div>
-  </section>
+  </div></details>
 
   <!-- 2 -->
-  <section class="card hidden" id="s2">
-    <h2><span class="n">2</span><span data-i="s2">DRM-Hinweise</span></h2>
-    <div id="drmBox" class="box"></div>
+  <details class="acc step locked" id="s2"><summary><h2><span class="n">2</span><span data-i="s2">DRM-Hinweise</span></h2></summary><div class="acc-b">
+    <p class="lock-msg" data-i="lockMsg">Wähle zuerst den Spielordner (Schritt 1).</p>
+        <div id="drmBox" class="box"></div>
     <p class="small" style="margin:12px 0 0"><a id="pcgw" href="#" target="_blank" rel="noopener noreferrer" data-i="pcgw">Im PCGamingWiki nachschlagen ↗</a>
       <span class="muted" data-i="pcgwNote"> – öffnet pcgamingwiki.com in einem neuen Tab. Erst nach deinem Klick wird eine Verbindung aufgebaut.</span></p>
     <p class="small muted" data-i="selfTest" style="margin:8px 0 0">Der sicherste Test: Beende Steam und starte das Spiel direkt aus dem Spielordner. Startet es, ist es für dich ohne Steam nutzbar.</p>
     <label class="check" style="margin-top:14px"><input type="checkbox" id="ack"><span data-i="ack">Ich habe die Hinweise gelesen und besitze das Spiel rechtmäßig. Ich nutze das Medium nur privat bzw. mit Erlaubnis des Rechteinhabers.</span></label>
-  </section>
+  </div></details>
 
   <!-- 3 -->
-  <section class="card hidden" id="s3">
-    <h2><span class="n">3</span><span data-i="s3">Einstellungen</span></h2>
-    <div class="row">
+  <details class="acc step locked" id="s3"><summary><h2><span class="n">3</span><span data-i="s3">Einstellungen</span></h2></summary><div class="acc-b">
+    <p class="lock-msg" data-i="lockMsg">Wähle zuerst den Spielordner (Schritt 1).</p>
+        <div class="row">
       <div class="grow"><label class="f" for="title" data-i="fTitle">Titel</label><input type="text" id="title" maxlength="120"></div>
       <div class="grow"><label class="f" for="dirName" data-i="fDir">Ordnername bei der Installation</label><input type="text" id="dirName" maxlength="120"></div>
     </div>
@@ -181,33 +253,40 @@ footer a{margin:0 8px}
       <input type="file" id="exFilesIn" multiple class="hidden"><input type="file" id="exFolderIn" webkitdirectory class="hidden">
       <ul class="tight" id="exList" style="margin-top:8px"></ul>
     </div>
-  </section>
+  </div></details>
 
   <!-- 4 -->
-  <section class="card hidden" id="s4">
-    <h2><span class="n">4</span><span data-i="s4">Medium und Berechnung</span></h2>
-    <div class="row">
+  <details class="acc step locked" id="s4"><summary><h2><span class="n">4</span><span data-i="s4">Medium und Berechnung</span></h2></summary><div class="acc-b">
+    <p class="lock-msg" data-i="lockMsg">Wähle zuerst den Spielordner (Schritt 1).</p>
+        <div class="row">
       <div class="grow"><label class="f" for="media" data-i="fMedia">Medium</label><select id="media"></select></div>
       <div class="grow hidden" id="customL"><label class="f" for="customGB" data-i="fCustom">Eigene Größe (GB)</label><input type="number" id="customGB" min="0.1" step="0.1" value="4"></div>
     </div>
     <div class="kv" id="calc"></div>
     <div id="calcWarn" style="margin-top:12px"></div>
     <div style="margin-top:12px;overflow-x:auto"><table id="discTable" aria-live="polite"></table></div>
-    <div class="box warn" id="burnBox" style="margin-top:14px"></div>
-  </section>
+  </div></details>
 
   <!-- 5 -->
-  <section class="card hidden" id="s5">
-    <h2><span class="n">5</span><span data-i="s5">Paket erstellen</span></h2>
-    <p class="muted small" id="outHint"></p>
+  <details class="acc step locked" id="s5"><summary><h2><span class="n">5</span><span data-i="s5">Paket erstellen</span></h2></summary><div class="acc-b">
+    <p class="lock-msg" data-i="lockMsg">Wähle zuerst den Spielordner (Schritt 1).</p>
+        <p class="muted small" id="outHint"></p>
     <label class="check hidden" id="zipL" style="margin:8px 0"><input type="checkbox" id="forceZip"><span data-i="forceZip">Als ZIP-Dateien speichern statt direkt in einen Ordner (hilft, wenn der Browser den Ordner sperrt)</span></label>
-    <div class="row"><button class="btn" id="build" type="button" disabled data-i="build">Erstellen</button><button class="btn sec hidden" id="cancel" type="button" data-i="cancel">Abbrechen</button></div>
+    <div class="row"><button class="btn" id="build" type="button" disabled data-i="build"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='2.5'/><path d='M12 3a9 9 0 0 1 9 9'/></svg>Erstellen</button><button class="btn sec hidden" id="cancel" type="button" data-i="cancel">Abbrechen</button></div>
     <div id="prog" class="hidden" style="margin-top:14px"><progress id="bar" max="1000" value="0"></progress><p class="small muted" id="progTxt" aria-live="polite"></p></div>
     <div id="result" style="margin-top:12px"></div>
-  </section>
+  </div></details>
+
+  <div class="more">
+  <details class="acc info" id="sysReq"><summary><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='4' width='18' height='12' rx='1.5'/><path d='M8 20h8M12 16v4'/></svg><span data-i="reqT">Systemanforderungen</span></summary><div class="acc-b small" data-i="reqBody"><b>Dieses Tool (Browser):</b><ul style="margin:4px 0 8px;padding-left:20px"><li>Empfohlen: aktuelles <b>Chrome oder Edge</b>. Sie können den Spielordner lesen und die fertigen Disc-Ordner direkt schreiben.</li><li>Firefox und Safari können keine Ordner schreiben; dort erhältst du pro Disc eine ZIP-Datei.</li><li>Der Browser sperrt Systemordner (Desktop, Dokumente, Downloads, Laufwerks-Hauptordner). Sicherheits- oder Firmenrichtlinien können das Schreiben zusätzlich verbieten. Wähle dann einen neuen Unterordner oder „Als ZIP-Dateien speichern“.</li><li>Freier Speicher: mindestens so viel wie das Spiel groß ist.</li></ul><b>Installer (auf der Disc):</b><ul style="margin:4px 0 0;padding-left:20px"><li>Windows 10 oder 11, 64 Bit.</li><li>Disc-Laufwerk (oder eingebundenes Abbild bzw. USB-Stick) und genug freier Platz für das Spiel.</li><li>Brennen mit Dateisystem UDF (siehe Anleitung in Schritt 4).</li><li>Je nach Spiel und Begleitprogrammen kann Windows nach Administratorrechten fragen.</li></ul></div></details>
+  <details class="acc info"><summary><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='2.5'/><path d='M12 3a9 9 0 0 1 9 9'/></svg><span data-i="instT">Der Installer auf der Disc</span></summary><div class="acc-b small" data-i="lead">Macht aus einem Spielordner ein Paket für CD, DVD, Blu-ray oder USB: Das Tool teilt die Dateien bei Bedarf auf mehrere Discs auf, und ein kleiner Installer fügt sie später wieder zusammen. Er kann das Spiel installieren, erkennt eine vorhandene Installation („Spiel starten“) und bringt einen Uninstaller mit.</div></details>
+  <details class="acc info" id="legalRow"><summary><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'/><path d='M9 12l2 2 4-4'/></svg><span data-i="legalT">Datenschutz &amp; Hinweise</span></summary><div class="acc-b"><span data-i="priv" class="small">Die Dateien werden ausschließlich lokal in deinem Browser gelesen. Es wird nichts hochgeladen, und das Tool lädt keine Inhalte von Dritten nach. Der erzeugte Installer baut ebenfalls keine Internetverbindung auf.</span><div style="margin-top:12px"><b data-i="noCirc">Dieses Tool umgeht keinen Kopierschutz und ist nicht dafür gedacht, einen Kopierschutz zu umgehen oder zu entfernen.</b>
+    <span class="small" data-i="noCircX" style="display:block;margin-top:4px">Es verändert keine Spieldateien, sondern verpackt sie nur für Discs oder USB-Sticks (große Dateien werden geteilt und beim Installieren unverändert wieder zusammengesetzt). Gedacht ist es für private Sicherungskopien von Spielen, die du rechtmäßig besitzt. Das Tool enthält keine Spiele. Für Pakete, die Dritte damit erstellen oder weitergeben, ist der Autor nicht verantwortlich.</span></div></div></details>
+  </div>
 </div></main>
 
 <footer><div class="wrap">
+  <div class="studio-foot"><span>&copy; 2026 KainCo</span><a href="https://paypal.me/kainco" target="_blank" rel="noopener noreferrer">PayPal</a><a href="https://ko-fi.com/kainco" target="_blank" rel="noopener noreferrer">Ko-fi</a><a href="https://discord.gg/cpxGkNTYXU" target="_blank" rel="noopener noreferrer">Discord</a></div>
   <a id="fImp" href="https://kainc0.github.io/Impressum/" target="_blank" rel="noopener noreferrer" data-i="fImp">Impressum</a>
   <a id="fPriv" href="datenschutz.html" data-i="fPriv">Datenschutz</a>
   <span>GPL-3.0</span>
@@ -232,8 +311,8 @@ const EXE_NAME = 'Launcher.exe';
 const I18N = {
 de: {
   hub:'← Übersicht', h1:'Steam Disc Creator', lead:'Macht aus einem Spielordner ein Paket für CD, DVD, Blu-ray oder USB: Das Tool teilt die Dateien bei Bedarf auf mehrere Discs auf, und ein kleiner Installer fügt sie später wieder zusammen. Er kann das Spiel installieren, erkennt eine vorhandene Installation („Spiel starten“) und bringt einen Uninstaller mit.',
-  privT:'Alles bleibt auf deinem Rechner', priv:'Die Dateien werden ausschließlich lokal in deinem Browser gelesen. Es wird nichts hochgeladen, und das Tool lädt keine Inhalte von Dritten nach. Der erzeugte Installer baut ebenfalls keine Internetverbindung auf.',
-  s1:'Spielordner wählen', s1h:'Wähle den Ordner des Spiels, z. B. <code>…\\steamapps\\common\\Spielname</code>. Er wird nicht verändert.', pick:'Ordner wählen …',
+  privT:'Alles bleibt auf deinem Rechner', legalT:'Datenschutz & Hinweise', instT:'Der Installer auf der Disc', howB:'Spielordner wählen, den Rest erledigt das Tool. Ergebnis: ein Ordner pro Disc (Disc 1, Disc 2 …) mit Installer, bereit zum Brennen.', moreT:'Weitere Infos', burnS:'Brennhinweis: UDF statt ISO 9660', howT:'So funktioniert’s', noCircT:'Kein Umgehen von Kopierschutz', lockMsg:'Wähle zuerst den Spielordner (Schritt 1).', priv:'Die Dateien werden ausschließlich lokal in deinem Browser gelesen. Es wird nichts hochgeladen, und das Tool lädt keine Inhalte von Dritten nach. Der erzeugte Installer baut ebenfalls keine Internetverbindung auf.',
+  s1:'Spielordner wählen', s1h:'Wähle den Ordner des Spiels, z. B. <code>…\\steamapps\\common\\Spielname</code>. Er wird nicht verändert.', pick:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg>Ordner wählen …',
   scanning:'Lese Ordner … {0} Dateien', scanFail:'Der Ordner konnte nicht gelesen werden: {0}', scanEmpty:'Der Ordner enthält keine Dateien.',
   kvName:'Ordner', kvFiles:'Dateien', kvSize:'Größe', kvApp:'Steam-AppID', kvAppNone:'nicht gefunden',
   s2:'DRM-Hinweise', warnT:'Hinweise auf Kopierschutz gefunden', warnX:'Das Spiel ist vermutlich nicht DRM-frei und startet womöglich nur mit Steam oder einem anderen Dienst. Du kannst trotzdem ein Paket erstellen, z. B. im Modus „Steam-Bibliothek“.',
@@ -262,7 +341,7 @@ de: {
   splitW:'{0} Datei(en) sind größer als ein Medium bzw. das Dateilimit und werden in Teile geteilt. Der Installer fügt sie wieder zusammen.', capErr:'Das Medium ist zu klein.', longPath:'{0} Pfad(e) sind länger als 200 Zeichen. Das kann beim Brennen oder Installieren Probleme machen.',
   tDisc:'Disc', tUsed:'Belegt', tFiles:'Teile', tFill:'Füllung',
   calcH:'Berechnet mit 2-KiB-Sektoren, Verzeichnis-Overhead pro Datei und 1 % Reserve. Brenne mit dem Dateisystem UDF (bei CDs ist ISO 9660/Joliet auf 64 Zeichen pro Name begrenzt).',
-  s5:'Paket erstellen', build:'Erstellen', cancel:'Abbrechen',
+  s5:'Paket erstellen', build:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>Erstellen', cancel:'Abbrechen',
   outDir:'Der Browser fragt nach einem Zielordner. Darin wird ein Ordner „{0}“ mit Disc1, Disc2 … angelegt. Wähle am besten einen leeren Ordner.', outZip:'Dein Browser kann keine Ordner schreiben. Es werden stattdessen ZIP-Dateien pro Disc erzeugt (Chrome oder Edge ist für große Spiele besser).',
   needAck:'Bitte bestätige zuerst unter „DRM-Hinweise“ (rechtmäßiger Besitz, nur private Nutzung).', needExe:'Bitte wähle die Programmdatei.', needApp:'Für den Steam-Modus wird die AppID (nur Ziffern) benötigt.', needTitle:'Bitte gib einen Titel an.',
   working:'Schreibe {0} … {1} %', crc:'Berechne Prüfsummen … {0} %', zipping:'Erstelle ZIP für Disc {0} …', finishing:'Schreibe Installer-Dateien …',
@@ -283,8 +362,8 @@ de: {
 },
 en: {
   hub:'← Overview', h1:'Steam Disc Creator', lead:'Turns a game folder into a package for CD, DVD, Blu-ray or USB: the tool splits the files across several discs if needed and a small installer joins them again later. It installs the game, detects an existing installation ("Play game") and comes with an uninstaller.',
-  privT:'Everything stays on your computer', priv:'Files are only read locally in your browser. Nothing is uploaded and the tool loads no third-party content. The generated installer does not open an internet connection either.',
-  s1:'Choose the game folder', s1h:'Pick the game\'s folder, e.g. <code>…\\steamapps\\common\\GameName</code>. It is not modified.', pick:'Choose folder …',
+  privT:'Everything stays on your computer', legalT:'Privacy & notices', instT:'The installer on the disc', howB:'Pick your game folder, the tool does the rest. Result: one folder per disc (Disc 1, Disc 2 …) with an installer, ready to burn.', moreT:'More info', burnS:'Burning tip: UDF, not ISO 9660', howT:'How it works', noCircT:'No copy-protection circumvention', lockMsg:'Choose the game folder first (step 1).', priv:'Files are only read locally in your browser. Nothing is uploaded and the tool loads no third-party content. The generated installer does not open an internet connection either.',
+  s1:'Choose the game folder', s1h:'Pick the game\'s folder, e.g. <code>…\\steamapps\\common\\GameName</code>. It is not modified.', pick:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg>Choose folder …',
   scanning:'Reading folder … {0} files', scanFail:'The folder could not be read: {0}', scanEmpty:'The folder contains no files.',
   kvName:'Folder', kvFiles:'Files', kvSize:'Size', kvApp:'Steam AppID', kvAppNone:'not found',
   s2:'DRM hints', warnT:'Signs of copy protection found', warnX:'The game is probably not DRM-free and may only start with Steam or another service. You can still create a package, e.g. in "Steam library" mode.',
@@ -313,7 +392,7 @@ en: {
   splitW:'{0} file(s) are larger than one medium or the file limit and will be split into parts. The installer joins them again.', capErr:'The medium is too small.', longPath:'{0} path(s) are longer than 200 characters. This can cause problems when burning or installing.',
   tDisc:'Disc', tUsed:'Used', tFiles:'Parts', tFill:'Fill',
   calcH:'Calculated with 2 KiB sectors, per-file directory overhead and a 1 % reserve. Burn with the UDF file system (on CDs, ISO 9660/Joliet limits names to 64 characters).',
-  s5:'Create package', build:'Create', cancel:'Cancel',
+  s5:'Create package', build:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>Create', cancel:'Cancel',
   outDir:'Your browser will ask for a target folder. A folder "{0}" with Disc1, Disc2 … is created inside it. An empty folder is best.', outZip:'Your browser cannot write folders. ZIP files per disc are created instead (Chrome or Edge is better for large games).',
   needAck:'Please confirm under "DRM hints" first (legal ownership, private use only).', needExe:'Please choose the program file.', needApp:'Steam mode needs the AppID (digits only).', needTitle:'Please enter a title.',
   working:'Writing {0} … {1} %', crc:'Calculating checksums … {0} %', zipping:'Creating ZIP for disc {0} …', finishing:'Writing installer files …',
@@ -410,7 +489,7 @@ async function loadFiles(rootName, files) {
   msg.classList.add('hidden');
   $('title').value = rootName; $('dirName').value = PRS.fsName(rootName); $('appId').value = S.appId;
   $('ack').checked = false;
-  ['s2', 's3', 's4', 's5'].forEach((id) => $(id).classList.remove('hidden'));
+  ['s2', 's3', 's4', 's5'].forEach((id) => $(id).classList.remove('locked')); $('s2').open = true;
   renderAll(); updatePlan(); scanRuntime();
 }
 
@@ -699,6 +778,52 @@ $('iconIn').onchange = onIcon; $('banner').onchange = onBanner; $('acf').onchang
 $('build').onclick = build; $('cancel').onclick = () => { if (S.abort) S.abort.abort(); };
 if (/\/studios\//i.test(location.pathname)) $('hubLink').classList.remove('hidden');
 fillMedia(); applyLang(); renderIconStatus(); renderBurn();
+</script>
+<script>(function(){var T={"de": ["# Dein Spielordner. Auf Disc.", "# Teilt auf Discs. Installer inklusive."], "en": ["# Your game folder. On disc.", "# Splits across discs. Installer included."]},el=document.getElementById("cmd"),timer=0,L0="";var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;function lang(){return (document.documentElement.lang||"de").slice(0,2)==="en"?"en":"de"}function run(){clearTimeout(timer);L0=lang();var lines=T[L0];el.innerHTML="";var rows=lines.map(function(){var d=document.createElement("div");el.appendChild(d);return d});var cur=document.createElement("span");cur.className="cur";if(reduce){rows.forEach(function(d,i){d.textContent=lines[i]});rows[rows.length-1].appendChild(cur);return}var i=0,j=0;(function tick(){if(i>=lines.length)return;var d=rows[i];d.textContent=lines[i].slice(0,j);d.appendChild(cur);if(j<lines[i].length){j++;timer=setTimeout(tick,26)}else{i++;j=0;timer=setTimeout(tick,280)}})()}setTimeout(run,150);if(window.MutationObserver)new MutationObserver(function(){if(lang()!==L0)run()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();</script>
+<script>(function(){var c=document.getElementById('astro');if(!c||getComputedStyle(c).display==='none')return;var h=c.parentNode,ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,rocks=[],raf=0,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function rnd(a,b){return a+Math.random()*(b-a)}function mk(){var n=Math.round(rnd(8,12)),r=rnd(26,78),p=[];for(var i=0;i<n;i++){var a=i/n*6.2832,q=r*rnd(.72,1.15);p.push([Math.cos(a)*q,Math.sin(a)*q])}return{x:rnd(0,W),y:rnd(0,H),vx:rnd(-.2,.2),vy:rnd(-.15,.15),a:rnd(0,6.28),va:rnd(-.003,.003),r:r*1.2,p:p}}function size(){var b=h.getBoundingClientRect();W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(!rocks.length)for(var i=0;i<11;i++)rocks.push(mk());draw()}function draw(){ctx.clearRect(0,0,W,H);ctx.lineWidth=1.3;ctx.strokeStyle='rgba(57,255,20,.32)';rocks.forEach(function(k){if(!reduce){k.x+=k.vx;k.y+=k.vy;k.a+=k.va;if(k.x<-k.r)k.x=W+k.r;if(k.x>W+k.r)k.x=-k.r;if(k.y<-k.r)k.y=H+k.r;if(k.y>H+k.r)k.y=-k.r}ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.a);ctx.beginPath();k.p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.stroke();ctx.restore()})}function loop(){draw();raf=requestAnimationFrame(loop)}function start(){if(reduce||raf)return;raf=requestAnimationFrame(loop)}function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}size();start();window.addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(h);document.addEventListener('visibilitychange',function(){document.hidden?stop():start()})})();</script>
+<script>(function(){
+var STEPS=[{needs:[],name:{de:'Ordner wählen',en:'Choose folder'},opt:false,done:function(){return S.files.length>0},msg:function(){return (document.documentElement.lang||'de').slice(0,2)==='en'?'> folder read … '+((document.querySelector('#sum b')||{}).textContent||'')+' … ok':'> ordner gelesen … '+((document.querySelector('#sum b')||{}).textContent||'')+' … ok'},after:function(){return document.getElementById('s1')},card:function(){return document.getElementById('s1')}},
+{needs:[0],name:{de:'Hinweise bestätigen',en:'Confirm notes'},opt:false,done:function(){return S.files.length>0&&document.getElementById('ack').checked},msg:function(){return (document.documentElement.lang||'de').slice(0,2)==='en'?'> notes confirmed … ok':'> hinweise bestätigt … ok'},after:function(){return document.getElementById('s2')},card:function(){return document.getElementById('s2')}},
+{needs:[1],name:{de:'Einstellungen',en:'Settings'},opt:false,done:function(){return S.files.length>0&&document.getElementById('title').value.trim()!==''},msg:function(){return (document.documentElement.lang||'de').slice(0,2)==='en'?'> title "'+document.getElementById('title').value.trim()+'" … ok':'> titel "'+document.getElementById('title').value.trim()+'" … ok'},after:function(){return document.getElementById('s3')},card:function(){return document.getElementById('s3')}},
+{needs:[2],name:{de:'Medium prüfen',en:'Check medium'},opt:false,done:function(){return S.plan&&S.plan.discs&&S.plan.discs.length>0},msg:function(){return (document.documentElement.lang||'de').slice(0,2)==='en'?'> '+S.plan.discs.length+' disc(s) calculated … ok':'> '+S.plan.discs.length+' disc(s) berechnet … ok'},after:function(){return document.getElementById('s4')},card:function(){return document.getElementById('s4')}},
+{needs:[3],name:{de:'Paket erstellen',en:'Create package'},opt:false,done:function(){return !!document.querySelector('#result .box.info')},msg:function(){return (document.documentElement.lang||'de').slice(0,2)==='en'?'> package created … ok':'> paket erstellt … ok'},after:function(){return document.getElementById('s5')},card:function(){return document.getElementById('s5')}}];
+var T={de:{next:'Nächster Schritt',ready:'Disc bereit',head:'Fortschritt'},en:{next:'Next step',ready:'Disc ready',head:'Progress'}};
+function lang(){return (document.documentElement.lang||'de').slice(0,2)==='en'?'en':'de'}
+var N=STEPS.length,R=15,C=2*Math.PI*R,seg=C/N-3.2,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var arcs='';for(var i=0;i<N;i++)arcs+='<circle class="rarc" cx="20" cy="20" r="'+R+'" transform="rotate('+(-90+i*360/N+1.6)+' 20 20)" stroke-dasharray="'+seg.toFixed(2)+' '+(C-seg).toFixed(2)+'"/>';
+var rail=document.createElement('div');rail.className='rail';
+rail.innerHTML='<div class="wrap"><button type="button" class="rail-b" id="railBtn"><svg class="rail-svg" viewBox="0 0 84 40" aria-hidden="true"><g class="rdisc">'+arcs+'<circle class="rhole" cx="20" cy="20" r="4.5"/></g><rect class="rcase" x="44" y="3" width="36" height="34" rx="7"/><path class="rcase" d="M52 3v34"/></svg><span class="rail-t" aria-live="polite"><b id="railN"></b><small id="railL"></small></span></button></div>';
+var anchor=document.querySelector('main')||document.querySelector('.window');anchor.parentNode.insertBefore(rail,anchor);
+var arcEls=rail.querySelectorAll('.rarc'),done=[],rec=[],timers=[];
+function safe(f){try{return f()}catch(e){return false}}
+function typeInto(r,i,txt){clearTimeout(timers[i]);r._msg=txt;if(reduce){r.textContent=txt;return}var j=0;r.textContent='';var cur=document.createElement('span');cur.className='cur';(function tick(){r.textContent=txt.slice(0,j);if(j<txt.length){r.appendChild(cur);j++;timers[i]=setTimeout(tick,16)}})()}
+function show(i){var r=document.createElement('div');r.className='receipt';var a=STEPS[i].after();if(!a)return;a.insertAdjacentElement('afterend',r);rec[i]=r;typeInto(r,i,safe(STEPS[i].msg)||'')}
+function hide(i){clearTimeout(timers[i]);if(rec[i]){rec[i].remove();rec[i]=null}}
+function tick(){
+ if(document.hidden)return;
+ var cnt=0,next=-1,L=lang(),dn=[];
+ for(var i=0;i<N;i++){
+  var d=!!safe(STEPS[i].done);
+  var nd=STEPS[i].needs||[];for(var q=0;q<nd.length;q++)if(!dn[nd[q]])d=false;
+  dn[i]=d;
+  if(d&&!done[i]){done[i]=true;show(i)}
+  else if(!d&&done[i]){done[i]=false;hide(i)}
+  else if(d&&rec[i]){var m=safe(STEPS[i].msg);if(m&&m!==rec[i]._msg&&!rec[i].querySelector('.cur')){rec[i].textContent=m;rec[i]._msg=m}}
+  if(d)cnt++;else if(next<0&&!STEPS[i].opt)next=i;
+ }
+ var fin=!!done[N-1];
+ for(var k=0;k<N;k++)arcEls[k].classList.toggle('on',fin||!!done[k]);
+ rail.classList.toggle('done',fin);
+ document.getElementById('railN').textContent=(fin?N:cnt)+'/'+N;
+ document.getElementById('railL').textContent=fin?T[L].ready:(next>=0?T[L].next+': '+STEPS[next].name[L]:'');
+ rail._next=fin?-1:next;
+}
+document.getElementById('railBtn').addEventListener('click',function(){
+ var i=rail._next;if(i<0||i==null)i=0;var c=STEPS[i].card();if(!c)return;
+ if(c.tagName==='DETAILS')c.open=true;c.scrollIntoView({behavior:reduce?'auto':'smooth',block:c.tagName==='DETAILS'?'start':'center'});
+});
+setInterval(tick,400);setTimeout(tick,200);
+})();
 </script>
 </body>
 </html>
