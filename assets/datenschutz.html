@@ -2,6 +2,30 @@
 <html lang="de" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
+<script id="prs-lang-handover">
+/* Sprache seitenübergreifend: Link-Parameter ?lang=de|en als Rückfall, wenn der Browser den Speicher pro Datei trennt oder sperrt (z. B. Datei-Ansicht auf dem Handy). */
+(function(){try{
+  var m=/[?&]lang=(de|en)(?:&|#|$)/.exec(location.search),v=m?m[1]:null,blocked=false;
+  try{void window.localStorage.length}catch(e){blocked=true}
+  function clean(){try{var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}}
+  if(blocked){
+    var mem={};if(v)mem.prs_lang=v;
+    var fake={getItem:function(k){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,x){mem[k]=String(x);if(k==='prs_lang')clean()},removeItem:function(k){delete mem[k]},clear:function(){mem={}},key:function(i){return Object.keys(mem)[i]||null}};
+    try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return fake}})}catch(e){}
+  }else if(v){
+    try{localStorage.setItem('prs_lang',v)}catch(e){}
+    var P=Storage.prototype,g=P.getItem,s=P.setItem;
+    P.getItem=function(k){return(k==='prs_lang'&&v)?v:g.apply(this,arguments)};
+    P.setItem=function(k,x){if(k==='prs_lang'){v=String(x);clean()}return s.apply(this,arguments)};
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+    var h=a.getAttribute('href');if(!h||/^(#|mailto:|tel:|javascript:|https?:|blob:|data:)/i.test(h))return;
+    var l=document.documentElement.lang;if(l!=='de'&&l!=='en')return;
+    try{var u=new URL(h,location.href);if(u.protocol!==location.protocol)return;u.searchParams.set('lang',l);a.href=u.href}catch(x){}
+  },true);
+}catch(e){}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datenschutzerklärung — Physical Release Studio</title>
   <link rel="stylesheet" href="css/tailwind.css">
