@@ -199,12 +199,35 @@ footer .studio-foot a{margin:0}
 .how b{font-family:"OCRA","JetBrains Mono",monospace;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-right:8px}
 .more{margin-top:22px}
 </style>
+<style id="prs-sup-css">
+.prs-sup{display:flex;gap:8px;align-items:center}
+.prs-sup .sup{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:124px;height:32px;padding:0 12px;box-sizing:border-box;overflow:hidden;font:500 .74rem/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;text-decoration:none;border:1px solid;border-radius:0;white-space:nowrap}
+.prs-sup .sup span.a,.prs-sup .sup span.b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;animation:prsSwap 6s infinite}
+.prs-sup .sup span.b{animation-delay:-3s}
+.prs-sup .pp{background:#0070ba;border-color:#4db3f5;color:#fff;animation:prsGlowB 6s infinite}
+.prs-sup .kf{background:#ff8a1f;border-color:#ffc27a;color:#1d0f00;animation:prsGlowO 6s infinite;animation-delay:-3s}
+.prs-sup .pp .a,.prs-sup .pp .b{animation-delay:0s}.prs-sup .pp .b{animation-delay:-3s}
+.prs-sup .kf .a{animation-delay:0s}.prs-sup .kf .b{animation-delay:-3s}
+.prs-sup .sup:hover{filter:brightness(1.12);box-shadow:0 0 16px 2px currentColor}
+.prs-sup .sup svg{width:13px;height:13px;fill:currentColor;flex:none}
+html[data-prs-l=en] .prs-sup .t-de,html:not([data-prs-l=en]) .prs-sup .t-en{display:none}
+@keyframes prsSwap{0%,38%{opacity:1;transform:translateY(0)}48%{opacity:0;transform:translateY(-7px)}52%{opacity:0;transform:translateY(7px)}62%,90%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes prsGlowB{0%,45%{box-shadow:0 0 14px 1px rgba(0,150,255,.85)}55%,100%{box-shadow:0 0 0 0 rgba(0,150,255,0)}}
+@keyframes prsGlowO{0%,45%{box-shadow:0 0 14px 1px rgba(255,138,31,.85)}55%,100%{box-shadow:0 0 0 0 rgba(255,138,31,0)}}
+@media(prefers-reduced-motion:reduce){.prs-sup .sup,.prs-sup .sup span{animation:none!important}.prs-sup .pp .a,.prs-sup .kf .b{opacity:0}}
+@media(max-width:700px){.header-actions{flex-wrap:wrap}.prs-sup{order:9;width:100%}.prs-sup .sup{flex:1}}
+@media print{.prs-sup{display:none!important}}
+header.top .prs-sup{margin-left:auto}
+@media(max-width:600px){header.top .prs-sup{margin-left:0;width:100%}}
+</style>
 </head>
 <body>
 <div class="astro-band" aria-hidden="true"><canvas id="astro"></canvas></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8"/><path d="M9 2v36"/><g class="disc"><circle cx="23.5" cy="20" r="10"/><circle cx="23.5" cy="20" r="3" class="hole"/></g></svg><span class="brand-t"><b>Physical Release</b><small>Steam Disc Creator</small></span></a>
-  <a class="hub hidden" id="hubLink" href="../../index.html" data-i="hub">← Übersicht</a>
+  <div class="prs-sup no-print"><a class="sup pp" href="https://paypal.me/kainco" target="_blank" rel="noopener noreferrer"><span class="a"><span class="t-de">Supporte mich</span><span class="t-en">Support me</span></span><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 21H3.9L6.6 3.5h6.6c3.2 0 4.9 1.6 4.4 4.2-.6 3.2-2.9 4.8-6.1 4.8H9.2zM10 10.4h1.5c1.7 0 2.7-.8 3-2.2.2-1.1-.5-1.7-1.8-1.7h-1.8z"/></svg>PayPal</span></a><a class="sup kf" href="https://ko-fi.com/kainco" target="_blank" rel="noopener noreferrer"><span class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h1.5a2.5 2.5 0 0 1 0 5H17v-1.8h1.5a.7.7 0 0 0 0-1.4H17z"/></svg>Ko-fi</span><span class="b"><span class="t-de">Supporte mich</span><span class="t-en">Support me</span></span></a></div>
+<script>(function(){var h=document.documentElement;function set(l){h.setAttribute('data-prs-l',l==='en'?'en':'de')}function init(){var l=(h.lang||'').slice(0,2);if(!l){try{l=(localStorage.getItem('prs_lang')||'').slice(0,2)}catch(e){}}if(!l)l=(navigator.language||'de').slice(0,2);set(l)}init();try{new MutationObserver(function(){var l=(h.lang||'').slice(0,2);if(l)set(l)}).observe(h,{attributes:true,attributeFilter:['lang']})}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var t=b.textContent.trim();if(t==='EN'||t==='DE')set(t.toLowerCase())},true);document.addEventListener('DOMContentLoaded',init)})();</script>
+<a class="hub hidden" id="hubLink" href="../../index.html" data-i="hub">← Übersicht</a>
   <div class="lang" role="group" aria-label="Language"><button type="button" id="l-en" aria-pressed="false">EN</button><button type="button" id="l-de" aria-pressed="true">DE</button></div>
 </div></header>
 
